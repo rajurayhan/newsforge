@@ -25,11 +25,11 @@
                 @foreach (['useful', 'informative'] as $kind)
                     <form method="POST" action="{{ route('comments.react', $comment->id) }}">
                         @csrf<input type="hidden" name="kind" value="{{ $kind }}">
-                        <button type="submit" class="nf-comment__react" aria-pressed="{{ in_array($kind, $item['mine'], true) ? 'true' : 'false' }}">{{ __('comments.reactions.'.$kind) }}@if (($item['reactions'][$kind] ?? 0) > 0) · {{ $item['reactions'][$kind] }}@endif</button>
+                        <button type="submit" class="nf-comment__react" aria-pressed="{{ in_array($kind, $item['mine'], true) ? 'true' : 'false' }}">{{ __('comments.reactions.'.$kind) }}@if (($item['reactions'][$kind] ?? 0) > 0) · {{ \App\Support\Bangla::shown($item['reactions'][$kind]) }}@endif</button>
                     </form>
                 @endforeach
             @elseif (array_sum($item['reactions']) > 0)
-                <span class="nf-comment__counts">@foreach ($item['reactions'] as $kind => $count){{ __('comments.reactions.'.$kind) }} · {{ $count }}@if (! $loop->last), @endif @endforeach</span>
+                <span class="nf-comment__counts">@foreach ($item['reactions'] as $kind => $count){{ __('comments.reactions.'.$kind) }} · {{ \App\Support\Bangla::shown($count) }}@if (! $loop->last), @endif @endforeach</span>
             @endif
             @if ($reader && $thread->open && ! $reply)
                 <details class="nf-comment__reply">

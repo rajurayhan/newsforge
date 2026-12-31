@@ -4,9 +4,9 @@
 @if ($errors->any())
     <div class="nf-notice nf-notice--error" role="alert">
         @if ($errors->count() === 1)
-            <p>{{ $errors->first() }}</p>
+            <p>{{ \App\Support\Bangla::shown($errors->first()) }}</p>
         @else
-            <ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+            <ul>@foreach ($errors->all() as $error)<li>{{ \App\Support\Bangla::shown($error) }}</li>@endforeach</ul>
         @endif
     </div>
 @endif

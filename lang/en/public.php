@@ -15,6 +15,7 @@ return [
     'published_with' => 'Published with Newsforge',
     'rights' => '© :year :name',
     'home' => 'Home',
+    'honeypot' => 'Website',
     'errors' => [
         'status' => 'Error :code',
         'search_label' => 'Search this site',

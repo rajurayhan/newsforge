@@ -20,3 +20,7 @@ it('gives one spelling to letters typed two ways', function (): void {
 it('prints dates with Bangla digits and full month names', function (): void {
     expect(Bangla::date('31 ডিসে 2026, 19:30'))->toBe('৩১ ডিসেম্বর ২০২৬, ১৯:৩০');
 });
+
+it('turns Western digits into Bangla digits', function (): void {
+    expect(Bangla::digits('12'))->toBe('১২');
+});

@@ -11,7 +11,7 @@
                     <li>
                         <p class="nf-storylines__meta">
                             @if ($item['storyline']->status === 'active')<span class="nf-storyline__live">{{ __('storylines.public.developing') }}</span> · @endif
-                            {{ trans_choice('storylines.public.count', $item['count'], ['count' => $item['count']]) }} ·
+                            {{ \App\Support\Bangla::shown(trans_choice('storylines.public.count', $item['count'], ['count' => $item['count']])) }} ·
                             {{ __('storylines.public.latest') }} <time datetime="{{ $item['latest']->publishedAt->toAtomString() }}">{{ $item['latest']->publishedAt->timezone($tz)->translatedFormat('j F, H:i') }}</time>
                         </p>
                         <h2 class="nf-storylines__title"><a href="{{ $item['storyline']->url() }}">{{ $item['storyline']->title }}</a></h2>

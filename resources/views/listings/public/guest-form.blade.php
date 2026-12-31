@@ -27,7 +27,7 @@
                     <summary>{{ __('listings.guest.lost') }}</summary>
                     <form method="POST" action="{{ route('listings.links') }}" novalidate>
                         @csrf
-                        <div class="nf-field"><label for="link-email">{{ __('audience.fields.email') }}</label><input id="link-email" name="link_email" type="email" required maxlength="190" autocomplete="email" value="{{ old('link_email') }}" @if ($errors->listing_links->any()) aria-invalid="true" aria-describedby="link-email-error" @endif>@if ($errors->listing_links->any())<p class="nf-field__error" id="link-email-error">{{ $errors->listing_links->first() }}</p>@endif</div>
+                        <div class="nf-field"><label for="link-email">{{ __('audience.fields.email') }}</label><input id="link-email" name="link_email" type="email" required maxlength="190" autocomplete="email" value="{{ old('link_email') }}" @if ($errors->listing_links->any()) aria-invalid="true" aria-describedby="link-email-error" @endif>@if ($errors->listing_links->any())<p class="nf-field__error" id="link-email-error">{{ \App\Support\Bangla::shown($errors->listing_links->first()) }}</p>@endif</div>
                         <button type="submit" class="nf-button nf-button--outline">{{ __('listings.guest.lost_send') }}</button>
                     </form>
                 </details>

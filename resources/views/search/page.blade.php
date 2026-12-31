@@ -15,7 +15,7 @@
             </div>
 
             <details class="nf-search__filters" @if ($filters !== []) open @endif>
-                <summary>{{ __('search.filters') }}@if ($filters !== []) <span class="nf-search__count">({{ count($filters) }})</span>@endif<x-icon name="chevron-down" :size="18" /></summary>
+                <summary>{{ __('search.filters') }}@if ($filters !== []) <span class="nf-search__count">({{ \App\Support\Bangla::shown(count($filters)) }})</span>@endif<x-icon name="chevron-down" :size="18" /></summary>
                 <div class="nf-search__fields">
                     <div class="nf-search__field">
                         <label for="search-section">{{ __('search.section') }}</label>
@@ -68,9 +68,9 @@
                     @if ($result->total === 0)
                         {{ $text !== '' ? __('search.none_for', ['q' => $text]) : __('search.none') }}
                     @elseif ($result->approximate)
-                        {{ trans_choice('search.similar', $result->total, ['count' => $result->total, 'q' => $text]) }}
+                        {{ \App\Support\Bangla::shown(trans_choice('search.similar', $result->total, ['count' => $result->total, 'q' => $text])) }}
                     @else
-                        {{ $text !== '' ? trans_choice('search.found_for', $result->total, ['count' => number_format($result->total, 0, ',', '.'), 'q' => $text]) : trans_choice('search.found', $result->total, ['count' => number_format($result->total, 0, ',', '.')]) }}
+                        {{ \App\Support\Bangla::shown($text !== '' ? trans_choice('search.found_for', $result->total, ['count' => number_format($result->total, 0, ',', '.'), 'q' => $text]) : trans_choice('search.found', $result->total, ['count' => number_format($result->total, 0, ',', '.')])) }}
                     @endif
                 </p>
                 @if ($result->total > 1 && $text !== '')

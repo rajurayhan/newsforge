@@ -48,7 +48,7 @@
                             {{-- The larger sizes are made on the queue; until then the thumbnail stands in. --}}
                             @php($big = $photo['large'] ?? $photo['card'] ?? $photo['thumb'])
                             @if ($big)
-                                <a href="{{ $big }}"><img src="{{ $type === 'job' ? ($photo['thumb'] ?? $big) : ($loop->first ? $big : ($photo['card'] ?? $big)) }}" alt="{{ $loop->first ? __('listings.public.photo_of', ['title' => $listing->title]) : __('listings.public.photo_n', ['n' => $loop->iteration]) }}" @if ($loop->first && $type !== 'job') fetchpriority="high" @else loading="lazy" @endif decoding="async"></a>
+                                <a href="{{ $big }}"><img src="{{ $type === 'job' ? ($photo['thumb'] ?? $big) : ($loop->first ? $big : ($photo['card'] ?? $big)) }}" alt="{{ $loop->first ? __('listings.public.photo_of', ['title' => $listing->title]) : __('listings.public.photo_n', ['n' => \App\Support\Bangla::shown($loop->iteration)]) }}" @if ($loop->first && $type !== 'job') fetchpriority="high" @else loading="lazy" @endif decoding="async"></a>
                             @endif
                         @endforeach
                     </div>
@@ -69,7 +69,7 @@
                     <section class="nf-entry__contact" id="contact" aria-labelledby="contact-title">
                         <h2 id="contact-title">{{ __('listings.contact.title_'.$type) }}</h2>
                         <p class="nf-field__help">{{ __('listings.contact.intro_'.$type) }}</p>
-                        @if ($errors->any())<div class="nf-notice nf-notice--error" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+                        @if ($errors->any())<div class="nf-notice nf-notice--error" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ \App\Support\Bangla::shown($error) }}</li>@endforeach</ul></div>@endif
                         <form method="POST" action="{{ $contact }}" class="nf-entry__form" @if ($type === 'job') enctype="multipart/form-data" @endif novalidate>
                             @csrf
                             <div class="nf-field"><label for="c-name">{{ __('audience.fields.name') }}</label><input id="c-name" name="name" type="text" autocomplete="name" required maxlength="120" value="{{ old('name', $reader?->name) }}"></div>
@@ -77,10 +77,10 @@
                             <div class="nf-field"><label for="c-phone">{{ __('listings.fields.contact_phone') }} <span class="nf-field__optional">{{ __('listings.form.optional') }}</span></label><input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" value="{{ old('phone') }}"></div>
                             <div class="nf-field"><label for="c-message">{{ __('listings.contact.message') }}</label><textarea id="c-message" name="message" rows="5" required minlength="10" maxlength="3000">{{ old('message') }}</textarea></div>
                             @if ($type === 'job')
-                                <div class="nf-field"><label for="c-cv">CV <span class="nf-field__optional">{{ __('listings.form.optional') }}</span></label><input id="c-cv" name="cv" type="file" accept=".pdf,.doc,.docx,.odt" aria-describedby="c-cv-help"><p class="nf-field__help" id="c-cv-help">{{ __('listings.contact.cv_help') }}</p></div>
+                                <div class="nf-field"><label for="c-cv">{{ __('listings.contact.cv') }} <span class="nf-field__optional">{{ __('listings.form.optional') }}</span></label><input id="c-cv" name="cv" type="file" accept=".pdf,.doc,.docx,.odt" aria-describedby="c-cv-help"><p class="nf-field__help" id="c-cv-help">{{ __('listings.contact.cv_help') }}</p></div>
                             @endif
                             <label class="nf-check"><input type="checkbox" name="consent" value="1" required @checked(old('consent'))> <span>{{ __('listings.contact.consent_'.$type) }}</span></label>
-                            <div class="nf-tips__trap" aria-hidden="true"><label for="c-website">Website</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+                            <div class="nf-tips__trap" aria-hidden="true"><label for="c-website">{{ __('public.honeypot') }}</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
                             <button type="submit" class="nf-button nf-button--primary">{{ __('listings.contact.send_'.$type) }}</button>
                         </form>
                     </section>
@@ -94,7 +94,7 @@
                             <div><dt>{{ __('listings.public.next_date') }}</dt><dd><time datetime="{{ $next['start']->toIso8601String() }}">{{ $next['start']->timezone($tz)->locale($locale)->translatedFormat('l, j F Y') }}</time><br>@include('listings.public.partials.when', ['start' => $next['start'], 'end' => $next['end']])</dd></div>
                         @endif
                         @if ($listing->recurrence)
-                            <div><dt>{{ __('listings.public.repeats_label') }}</dt><dd>{{ __('listings.public.repeats.'.$listing->recurrence) }}@if ($listing->recurrence_until), {{ __('listings.public.until', ['date' => $listing->recurrence_until->locale($locale)->translatedFormat('j F Y')]) }}@endif</dd></div>
+                            <div><dt>{{ __('listings.public.repeats_label') }}</dt><dd>{{ __('listings.public.repeats.'.$listing->recurrence) }}@if ($listing->recurrence_until), {{ __('listings.public.until', ['date' => \App\Support\Bangla::shown($listing->recurrence_until->locale($locale)->translatedFormat('j F Y'))]) }}@endif</dd></div>
                             @if (count($dates) > 1)
                                 <div><dt>{{ __('listings.public.next_dates') }}</dt><dd><ul class="nf-entry__dates">@foreach (array_slice($dates, 1) as $date)<li><time datetime="{{ $date['start']->toIso8601String() }}">{{ $date['start']->timezone($tz)->locale($locale)->translatedFormat('D j M') }}</time></li>@endforeach</ul></dd></div>
                             @endif

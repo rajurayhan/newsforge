@@ -10,7 +10,7 @@ use Normalizer;
 /**
  * Bangla text: readable Latin addresses from Bangla headlines, one spelling
  * for search (য় typed as one character or two finds the same story), and
- * Bangla digits for dates.
+ * Bangla digits for dates and counts.
  */
 final class Bangla
 {
@@ -44,6 +44,14 @@ final class Bangla
     public static function digits(string $text): string
     {
         return strtr($text, self::DIGITS);
+    }
+
+    /** Western digits on every edition except Bangla, where readers expect ০–৯. */
+    public static function shown(int|string $value): string
+    {
+        $text = (string) $value;
+
+        return app()->getLocale() === 'bn' ? self::digits($text) : $text;
     }
 
     /** A date as Bangla newspapers print it: Bangla digits and the month's full name. */

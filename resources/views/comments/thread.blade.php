@@ -6,7 +6,7 @@
 @if ($thread->enabled && ($thread->count > 0 || $reader || $signIn !== null))
     <section class="nf-comments" id="comments" aria-labelledby="comments-title">
         <div class="nf-comments__head">
-            <h2 class="nf-comments__title" id="comments-title">{{ trans_choice('comments.title', $thread->count, ['count' => $thread->count]) }}</h2>
+            <h2 class="nf-comments__title" id="comments-title">{{ \App\Support\Bangla::shown(trans_choice('comments.title', $thread->count, ['count' => $thread->count])) }}</h2>
             @if ($thread->count > 1)
                 <nav class="nf-comments__sort" aria-label="{{ __('comments.sort') }}">
                     @foreach (['recommended', 'newest'] as $order)
@@ -19,7 +19,7 @@
             <p class="nf-comments__notice" role="note">{{ $thread->notice }} @if ($rules)<a href="{{ $rules }}">{{ __('comments.rules') }}</a>@endif</p>
         @endif
         @if (session('comment_status'))<p class="nf-notice nf-notice--ok" role="status">{{ session('comment_status') }}</p>@endif
-        @if ($thread->waiting > 0)<p class="nf-comments__waiting">{{ trans_choice('comments.waiting', $thread->waiting, ['count' => $thread->waiting]) }}</p>@endif
+        @if ($thread->waiting > 0)<p class="nf-comments__waiting">{{ \App\Support\Bangla::shown(trans_choice('comments.waiting', $thread->waiting, ['count' => $thread->waiting])) }}</p>@endif
 
         @foreach ($thread->comments as $item)
             @include('comments.comment', ['item' => $item, 'reply' => false])
@@ -33,7 +33,7 @@
                 <label for="comment-body">{!! __('comments.write_as', ['name' => '<span>'.e($reader->name).'</span>']) !!}</label>
                 <textarea id="comment-body" name="body" rows="4" maxlength="{{ $thread->maxLength }}" required @error('body', 'comments') aria-invalid="true" aria-describedby="comment-error" @enderror>{{ old('body') }}</textarea>
                 @error('body', 'comments')<p class="nf-comments__error" id="comment-error" role="alert">{{ $message }}</p>@enderror
-                <div class="nf-comments__submit"><span>{{ __('comments.real_name', ['max' => $thread->maxLength]) }}</span><button type="submit" class="nf-button nf-button--primary">{{ __('comments.publish') }}</button></div>
+                <div class="nf-comments__submit"><span>{{ __('comments.real_name', ['max' => \App\Support\Bangla::shown($thread->maxLength)]) }}</span><button type="submit" class="nf-button nf-button--primary">{{ __('comments.publish') }}</button></div>
             </form>
         @else
             <p class="nf-comments__signin"><a href="{{ $signIn }}">{{ __('comments.sign_in') }}</a></p>

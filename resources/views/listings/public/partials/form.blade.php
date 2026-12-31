@@ -102,7 +102,7 @@
     </fieldset>
 
     <fieldset class="nf-lform__group">
-        <legend>{{ trans_choice('listings.form.photos.'.$type, $most, ['count' => $most]) }}</legend>
+        <legend>{{ \App\Support\Bangla::shown(trans_choice('listings.form.photos.'.$type, $most, ['count' => $most])) }}</legend>
         @if ($photos !== [])
             <ul class="nf-lform__photos">
                 @foreach ($photos as $photo)
@@ -126,7 +126,7 @@
     @if (! $listing->exists)@include('listings.public.partials.pay')@endif
 
     <label class="nf-check"><input type="checkbox" name="rules" value="1" required @checked(old('rules'))> <span>{{ __('listings.form.rules') }}</span></label>
-    <div class="nf-tips__trap" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <div class="nf-tips__trap" aria-hidden="true"><label for="f-website">{{ __('public.honeypot') }}</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     <div class="nf-lform__submit">
         <button type="submit" class="nf-button nf-button--primary">{{ __($listing->exists ? 'listings.form.save' : ($guest ? 'listings.guest.send' : 'listings.form.send')) }}</button>
         <a href="{{ $back }}">{{ __('listings.form.cancel') }}</a>

@@ -9,7 +9,7 @@
         <p class="nf-join__intro">{{ __('membership.join.intro') }}</p>
 
         @if ($errors->any())
-            <div class="nf-notice nf-notice--error" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
+            <div class="nf-notice nf-notice--error" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ \App\Support\Bangla::shown($error) }}</li>@endforeach</ul></div>
         @endif
 
         @if ($member)

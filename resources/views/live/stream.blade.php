@@ -8,8 +8,8 @@
     <h2 class="visually-hidden" id="live-heading">{{ __('live.public.heading') }}</h2>
 
     <p class="nf-live__status">
-        @if ($live->updatedAt){{ __('live.public.updated', ['time' => $time($live->updatedAt)]) }} · @endif
-        {{ trans_choice('live.public.count', $live->count, ['count' => $live->count]) }}
+        @if ($live->updatedAt){{ __('live.public.updated', ['time' => \App\Support\Bangla::shown($time($live->updatedAt))]) }} · @endif
+        {{ \App\Support\Bangla::shown(trans_choice('live.public.count', $live->count, ['count' => $live->count])) }}
     </p>
 
     @if (! $live->isLive && $live->endedAt)
@@ -58,6 +58,6 @@
     </ol>
 
     @if ($live->older > 0 && $live->posts !== [])
-        <a class="nf-live__older" href="{{ $url.'?'.http_build_query(['order' => $live->newestFirst ? 'newest' : 'oldest', 'before' => $live->posts[count($live->posts) - 1]->id]) }}#live-heading">{{ trans_choice('live.public.older', $live->older, ['count' => $live->older]) }}</a>
+        <a class="nf-live__older" href="{{ $url.'?'.http_build_query(['order' => $live->newestFirst ? 'newest' : 'oldest', 'before' => $live->posts[count($live->posts) - 1]->id]) }}#live-heading">{{ \App\Support\Bangla::shown(trans_choice('live.public.older', $live->older, ['count' => $live->older])) }}</a>
     @endif
 </section>

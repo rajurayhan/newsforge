@@ -22,7 +22,7 @@
             ]) !!}</span>
         </label>
         <div class="nf-tips__trap" aria-hidden="true">
-            <label for="register-website">Website</label>
+            <label for="register-website">{{ __('public.honeypot') }}</label>
             <input id="register-website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
         <button type="submit" class="nf-button nf-button--primary nf-button--block">{{ __('audience.register') }}</button>

@@ -5,7 +5,7 @@
 
         @if (session('newsletter_status'))<p class="nf-notice nf-notice--ok" role="status">{{ session('newsletter_status') }}</p>@endif
         @if ($errors->any())
-            <div class="nf-notice nf-notice--error" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
+            <div class="nf-notice nf-notice--error" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ \App\Support\Bangla::shown($error) }}</li>@endforeach</ul></div>
         @endif
 
         @if ($lists->isEmpty())
@@ -37,7 +37,7 @@
                         <input type="checkbox" name="consent" value="1" required @checked(old('consent')) @error('consent') aria-invalid="true" @enderror>
                         <span>{{ __('newsletters.public.consent') }}@if ($privacy) <a href="{{ $privacy }}">{{ __('newsletters.public.privacy') }}</a>@endif</span>
                     </label>
-                    <div class="nf-tips__trap" aria-hidden="true"><label for="nl-website">Website</label><input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+                    <div class="nf-tips__trap" aria-hidden="true"><label for="nl-website">{{ __('public.honeypot') }}</label><input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
                     <button type="submit" class="nf-button nf-button--primary">{{ __('newsletters.public.subscribe') }}</button>
                     <p class="nf-auth__note">{{ __('newsletters.public.double_opt_in') }}</p>
                 </div>

@@ -5,9 +5,9 @@
     $e = $end?->timezone($tz)->locale($locale);
 @endphp
 @if ($listing->all_day)
-    {{ $e && ! $e->isSameDay($s) ? $s->translatedFormat('j M').' – '.$e->translatedFormat('j M') : __('listings.public.all_day') }}
+    {{ $e && ! $e->isSameDay($s) ? \App\Support\Bangla::shown($s->translatedFormat('j M').' – '.$e->translatedFormat('j M')) : __('listings.public.all_day') }}
 @elseif ($e && ! $e->isSameDay($s))
-    {{ $s->translatedFormat('j M, H:i') }} – {{ $e->translatedFormat('j M, H:i') }}
+    {{ \App\Support\Bangla::shown($s->translatedFormat('j M, H:i').' – '.$e->translatedFormat('j M, H:i')) }}
 @else
-    {{ $s->format('H:i') }}@if ($e)–{{ $e->format('H:i') }}@endif
+    {{ \App\Support\Bangla::shown($s->format('H:i')) }}@if ($e)–{{ \App\Support\Bangla::shown($e->format('H:i')) }}@endif
 @endif

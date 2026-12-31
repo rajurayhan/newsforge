@@ -6,7 +6,7 @@
         <ul class="nf-submissions">
             @foreach ($submissions as $submission)
                 <li>
-                    <p class="nf-submissions__meta">{{ $submission->created_at->timezone(config('app.timezone'))->translatedFormat('j F Y') }} · {{ trans_choice('submissions.account.files', $submission->files_count, ['count' => $submission->files_count]) }}</p>
+                    <p class="nf-submissions__meta">{{ \App\Support\Bangla::shown($submission->created_at->timezone(config('app.timezone'))->translatedFormat('j F Y')) }} · {{ \App\Support\Bangla::shown(trans_choice('submissions.account.files', $submission->files_count, ['count' => $submission->files_count])) }}</p>
                     <h2 class="nf-submissions__title">{{ $submission->title }}</h2>
                     <p class="nf-submissions__state"><strong>{{ __('submissions.account.statuses.'.$submission->status) }}</strong>@if ($submission->review_note) · {{ $submission->review_note }}@endif</p>
                 </li>

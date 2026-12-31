@@ -1,7 +1,7 @@
 @php
     use App\Support\MoneyFormat;
     $tz = config('app.timezone');
-    $date = static fn ($at): string => $at?->timezone($tz)->locale($locale)->translatedFormat('j F Y') ?? '';
+    $date = static fn ($at): string => \App\Support\Bangla::shown($at?->timezone($tz)->locale($locale)->translatedFormat('j F Y') ?? '');
     $tone = ['published' => 'success', 'unconfirmed' => 'warning', 'awaiting_payment' => 'warning', 'rejected' => 'danger', 'removed' => 'danger'];
     $paid = $listing->orders->whereNotNull('paid_at');
 @endphp

@@ -7,7 +7,7 @@
     @case('unconfirmed'){{ __('listings.guest.unconfirmed') }}@break
     @case('pending'){{ __('listings.account.notes.pending') }}@break
     @case('awaiting_payment'){{ $due ? __('listings.account.notes.awaiting_payment', ['amount' => \App\Support\MoneyFormat::format($due->money(), $locale)]) : '' }}@break
-    @case('published'){{ $listing->expires_at ? __('listings.account.notes.published', ['date' => $listing->expires_at->timezone(config('app.timezone'))->locale($locale)->translatedFormat('j F Y')]) : '' }}@if ($due) {{ __('listings.account.notes.renewal_waits') }}@endif @break
+    @case('published'){{ $listing->expires_at ? __('listings.account.notes.published', ['date' => \App\Support\Bangla::shown($listing->expires_at->timezone(config('app.timezone'))->locale($locale)->translatedFormat('j F Y'))]) : '' }}@if ($due) {{ __('listings.account.notes.renewal_waits') }}@endif @break
     @case('expired'){{ __('listings.account.notes.expired') }}@if ($due) {{ __('listings.account.notes.renewal_waits') }}@endif @break
     @case('withdrawn'){{ __('listings.account.notes.withdrawn') }}@break
     @default

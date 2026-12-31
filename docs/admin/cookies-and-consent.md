@@ -11,7 +11,7 @@ Until a reader chooses, a small banner sits at the bottom of every page, without
 - **Advertising**, only when you run ads: no ad of any kind loads without it.
 - **Anonymous measurement**, once visit counting is switched on.
 
-**Refuse all** and **Accept all** have the same size and weight; **Save my choice** keeps the boxes the reader ticked. Every page's footer links to **Cookie settings** (`/cookie-uri`, `/cookies` in English), where readers change their choice and read what each category means.
+**Refuse all** and **Accept all** have the same size and weight; **Save my choice** keeps the boxes the reader ticked. Every page's footer links to **Cookie settings** (`/cookie-uri`, `/cookies` in English and Bangla), where readers change their choice and read what each category means.
 
 The choice is kept on the reader's device for six months, then the reader is asked again. Newsforge never sends it anywhere.
 

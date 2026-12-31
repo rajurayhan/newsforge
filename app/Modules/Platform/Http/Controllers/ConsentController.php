@@ -15,13 +15,15 @@ use Illuminate\Http\Response;
 /** The cookie settings page and the banner's three buttons; both work without JavaScript. */
 final readonly class ConsentController
 {
-    public function show(Consent $consent, Editions $editions): Response
+    public function show(Request $request, Consent $consent, Editions $editions): Response
     {
+        $locale = $this->locale($request, $editions);
+
         return response()->view('platform.consent', [
             'purposes' => $consent->purposes(),
             'granted' => $consent->grantedPurposes(),
             'decided' => $consent->decided(),
-            'locale' => $editions->current(),
+            'locale' => $locale,
         ])->header('Cache-Control', 'no-store');
     }
 
@@ -43,5 +45,20 @@ final readonly class ConsentController
     private function back(string $path): string
     {
         return url(str_starts_with($path, '/') && ! str_starts_with($path, '//') && ! str_contains($path, '\\') && preg_match('/[\s\x00-\x1F]/', $path) !== 1 ? $path : '/');
+    }
+
+    private function locale(Request $request, Editions $editions): string
+    {
+        $edition = $request->route('edition');
+        $locale = $editions->default();
+
+        if (is_string($edition)) {
+            abort_unless($editions->isEnabled($edition) && $edition !== $locale, 404);
+            $locale = $edition;
+        }
+
+        app()->setLocale($locale);
+
+        return $locale;
     }
 }

@@ -9,7 +9,7 @@
         <p class="nf-join__intro">{{ __('membership.donate.intro') }}</p>
 
         @if ($errors->any())
-            <div class="nf-notice nf-notice--error" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
+            <div class="nf-notice nf-notice--error" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ \App\Support\Bangla::shown($error) }}</li>@endforeach</ul></div>
         @endif
 
         @if (! $available)
@@ -65,7 +65,7 @@
                             <input id="donation-link-email" name="link_email" type="email" autocomplete="email" required maxlength="190" @error('link_email', 'donation_link') aria-invalid="true" aria-describedby="donation-link-error" @enderror>
                             <button type="submit" class="nf-button nf-button--outline">{{ __('membership.donate.send_link') }}</button>
                         </div>
-                        @error('link_email', 'donation_link')<p class="nf-field__error" id="donation-link-error" role="alert">{{ $message }}</p>@enderror
+                        @error('link_email', 'donation_link')<p class="nf-field__error" id="donation-link-error" role="alert">{{ \App\Support\Bangla::shown($message) }}</p>@enderror
                         <p class="nf-field__help">{{ __('membership.donate.lost_link_help') }}</p>
                     </form>
                 </details>

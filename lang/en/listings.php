@@ -151,6 +151,7 @@ return [
         'intro_classified' => 'We pass your message on by e-mail; the seller answers you directly. We keep no copy. Never pay in advance for something you have not seen.',
         'intro_job' => 'We send your application to the employer by e-mail and keep no copy.',
         'message' => 'Message',
+        'cv' => 'CV',
         'cv_help' => 'PDF, Word or OpenDocument, up to 5 MB.',
         'consent_event' => 'I agree that my name, e-mail and message are sent to the organiser.',
         'consent_classified' => 'I agree that my name, e-mail and message are sent to the seller.',
