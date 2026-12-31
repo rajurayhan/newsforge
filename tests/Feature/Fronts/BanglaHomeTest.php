@@ -10,10 +10,33 @@ use App\Modules\Taxonomy\Models\Category;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 
-function enableBanglaEditions(): void
+/**
+ * Enough stories that the lead block cannot swallow the most-read list.
+ * The oldest eight carry the views, so they stay unused until Most read.
+ */
+function seedMostReadFront(string $locale, string $headline, string $slug): void
 {
-    config(['newsforge.editions.locales' => ['ro', 'en', 'bn']]);
-    enableEditions('bn', 'en');
+    $stories = [];
+
+    foreach (range(1, 20) as $i) {
+        $stories[] = publishedArticle([
+            'locale' => $locale,
+            'headline' => "{$headline} {$i}",
+            'slug' => "{$slug}-{$i}",
+        ]);
+        test()->travel(1)->minutes();
+    }
+
+    foreach (array_slice($stories, 0, 8) as $index => $story) {
+        DB::table('page_views')->insert([
+            'article_id' => $story->id,
+            'day' => today()->toDateString(),
+            'locale' => $locale,
+            'views' => 80 - $index,
+        ]);
+    }
+
+    test()->artisan('analytics:most-read')->assertSuccessful();
 }
 
 function banglaPhoto(): UploadedFile
@@ -74,4 +97,40 @@ it('shows Bangla front-page labels instead of leftover English', function (): vo
         ->assertDontSee('All stories in');
 
     expect(resolve(Editions::class)->default())->toBe('bn');
+});
+
+it('prints Most read ranks in Bangla digits on the Bangla homepage', function (): void {
+    enableBanglaEditions();
+    seedMostReadFront('bn', 'সর্বাধিক পঠিত খবর', 'sorbadhik-pathito');
+
+    $html = (string) $this->get('/')->assertOk()->assertSee('সর্বাধিক পঠিত')->getContent();
+
+    expect($html)->toContain('<ol class="nf-ranked">')
+        ->and($html)->toContain('<span class="nf-ranked__n" aria-hidden="true">১</span>')
+        ->and($html)->toContain('<span class="nf-ranked__n" aria-hidden="true">২</span>')
+        ->and($html)->toContain('<span class="nf-ranked__n" aria-hidden="true">৩</span>')
+        ->and($html)->not->toContain('<span class="nf-ranked__n" aria-hidden="true">1</span>');
+});
+
+it('keeps Most read ranks in Western digits on the Romanian homepage', function (): void {
+    seedMostReadFront('ro', 'Cea mai citită știre', 'cea-mai-citita');
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('Cele mai citite')
+        ->assertSee('<span class="nf-ranked__n" aria-hidden="true">1</span>', false)
+        ->assertSee('<span class="nf-ranked__n" aria-hidden="true">2</span>', false)
+        ->assertDontSee('<span class="nf-ranked__n" aria-hidden="true">১</span>', false);
+});
+
+it('keeps Most read ranks in Western digits on the English homepage', function (): void {
+    enableBanglaEditions();
+    seedMostReadFront('en', 'Most read story', 'most-read-story');
+
+    $this->get('/en')
+        ->assertOk()
+        ->assertSee('Most read')
+        ->assertSee('<span class="nf-ranked__n" aria-hidden="true">1</span>', false)
+        ->assertSee('<span class="nf-ranked__n" aria-hidden="true">2</span>', false)
+        ->assertDontSee('<span class="nf-ranked__n" aria-hidden="true">১</span>', false);
 });
