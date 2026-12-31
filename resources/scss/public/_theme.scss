@@ -1918,7 +1918,6 @@ a[href^="https://github.com/"]::before {
     margin: 0;
     padding: 0;
     list-style: none;
-    counter-reset: ranked;
 
     li {
         display: grid;
@@ -1927,13 +1926,11 @@ a[href^="https://github.com/"]::before {
         align-items: baseline;
         padding-block: 0.625rem;
         border-bottom: 1px solid var(--nf-border);
-        counter-increment: ranked;
+    }
 
-        &::before {
-            content: counter(ranked);
-            color: var(--nf-accent);
-            font: 600 1.5rem/1 $nf-font-text;
-        }
+    .nf-ranked__n {
+        color: var(--nf-accent);
+        font: 600 1.5rem/1 $nf-font-text;
     }
 
     a {

@@ -10,6 +10,7 @@ Newsforge writes these for you; there is nothing to set up.
 - **The Google News sitemap** at `/sitemaps/news.xml`: the stories of the last 48 hours.
 - **Structured data** on every page: each story is marked as a news article (an opinion piece, an analysis, a review and so on as their own type) with its authors, dates, section, photo and subjects (its [IPTC Media Topics](categories-and-tags.md#iptc-media-topics)). The newsroom is marked as a news organisation, linked to your ethics, corrections and ownership pages once those pages exist. A premium story is marked as paid content, so Google knows the full text is behind the paywall and does not treat it as hiding content.
 - **RSS feeds**: add `/feed` to the home page, a section, a tag, a topic or an author page (`/delta/feed`, `/autor/ioana-marin/feed`). Feeds give the headline, the authors and the standfirst, never the full story.
+- **Share cards**: every public page sends Open Graph and Twitter tags. A story uses its lead photo. The front page uses the lead story's photo when it has one. Any other page without a picture of its own uses the newsroom logo, so a shared link still shows an image card.
 
 ## AI assistants and AI training
 

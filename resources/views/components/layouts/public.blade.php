@@ -23,6 +23,8 @@
     /** @var \App\Modules\Audience\Data\ReaderView|null $reader */
     $reader = $c['reader'] ?? null;
     $theme = $reader !== null && $reader->theme !== 'auto' ? $reader->theme : null;
+    // Pages without their own picture (the front page, a section, a standing page) still need a share card.
+    $shareImage = is_string($image) && $image !== '' ? $image : ($newsroom?->logoUrl);
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $locale }}" data-bs-theme="{{ $theme ?? 'light' }}" data-consent="{{ implode(' ', $c['consent'] ?? []) }}">
@@ -46,7 +48,7 @@
     @if ($canonical)<meta property="og:url" content="{{ $canonical }}">@endif
     @if ($newsroom)<meta property="og:site_name" content="{{ $newsroom->name }}">@endif
     <meta property="og:locale" content="{{ ['ro' => 'ro_RO', 'bn' => 'bn_BD'][$locale] ?? 'en_GB' }}">
-    @if ($image)<meta property="og:image" content="{{ $image }}"><meta name="twitter:card" content="summary_large_image">@endif
+    @if ($shareImage)<meta property="og:image" content="{{ $shareImage }}"><meta name="twitter:card" content="summary_large_image">@endif
     <meta name="theme-color" content="#FAF9F7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
     @if ($theme === null)<script>document.documentElement.setAttribute('data-bs-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>@endif

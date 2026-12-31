@@ -9,6 +9,7 @@ use App\Modules\Content\Data\ArticleQuery;
 use App\Modules\Distribution\Contracts\StructuredData;
 use App\Modules\Fronts\Models\Front;
 use App\Modules\Fronts\Support\FrontBuilder;
+use App\Modules\Fronts\Support\FrontShareImage;
 use App\Modules\Fronts\Support\HeadlineTests;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\Newsroom;
@@ -53,6 +54,7 @@ final readonly class HomePage implements SlugHandler
             'description' => $identity->tagline,
             'canonical' => $homes[$locale] ?? url('/'),
             'alternates' => $homes,
+            'image' => FrontShareImage::url($front),
             'heading' => null,
             'intro' => null,
             'sections' => $this->headlines->apply($front['sections'], $request),

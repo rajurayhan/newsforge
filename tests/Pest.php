@@ -71,3 +71,10 @@ function enableEditions(string ...$locales): void
     app()->forgetScopedInstances();
     app()->forgetInstance(Editions::class);
 }
+
+/** Switches the newsroom to a Bangla default edition, with English beside it. */
+function enableBanglaEditions(): void
+{
+    config(['newsforge.editions.locales' => ['ro', 'en', 'bn']]);
+    enableEditions('bn', 'en');
+}
