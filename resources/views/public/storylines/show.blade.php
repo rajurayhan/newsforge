@@ -8,7 +8,7 @@
             </p>
             <h1 class="nf-storyline__title">{{ $storyline->title }}</h1>
             <p class="nf-storyline__meta">
-                {{ trans_choice('storylines.public.count', $count, ['count' => $count]) }} ·
+                {{ \App\Support\Bangla::shown(trans_choice('storylines.public.count', $count, ['count' => $count])) }} ·
                 {{ __('storylines.public.updated') }} <time datetime="{{ $updated->toAtomString() }}">{{ $updated->timezone($tz)->translatedFormat('j F Y, H:i') }}</time>
             </p>
         </header>

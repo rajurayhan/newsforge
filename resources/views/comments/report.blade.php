@@ -3,7 +3,7 @@
         <h1 class="nf-auth__title">{{ __('comments.report_form.title') }}</h1>
         <p class="nf-auth__intro">{{ __('comments.report_form.intro') }}</p>
         <blockquote class="nf-reported"><p>{{ \Illuminate\Support\Str::limit($comment->body, 400) }}</p><footer>{{ $comment->author_name }}@if ($story) · <a href="{{ $story->url }}#comment-{{ $comment->id }}">{{ $story->headline }}</a>@endif</footer></blockquote>
-        @if ($errors->any())<div class="nf-notice nf-notice--error" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+        @if ($errors->any())<div class="nf-notice nf-notice--error" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ \App\Support\Bangla::shown($error) }}</li>@endforeach</ul></div>@endif
         <form method="POST" action="{{ route('comments.report.store', $comment->id) }}" class="nf-auth__form" novalidate>
             @csrf
             <fieldset class="nf-field">
@@ -22,7 +22,7 @@
                 <div class="nf-field"><label for="report-email">{{ __('audience.fields.email') }}</label><input id="report-email" name="email" type="email" autocomplete="email" required maxlength="190" value="{{ old('email') }}" aria-describedby="report-email-help"><p class="nf-field__help" id="report-email-help">{{ __('comments.report_form.email_help') }}</p></div>
             @endunless
             <label class="nf-check"><input type="checkbox" name="good_faith" value="1" required @checked(old('good_faith'))> <span>{{ __('comments.report_form.good_faith') }}</span></label>
-            <div class="nf-tips__trap" aria-hidden="true"><label for="report-website">Website</label><input id="report-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="nf-tips__trap" aria-hidden="true"><label for="report-website">{{ __('public.honeypot') }}</label><input id="report-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <button type="submit" class="nf-button nf-button--primary nf-button--block">{{ __('comments.report_form.send') }}</button>
         </form>
     </div>

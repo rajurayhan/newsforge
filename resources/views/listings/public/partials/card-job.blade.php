@@ -23,6 +23,6 @@
     </ul>
     <p class="nf-lcard__meta">
         @if ($listing->isFeatured())<span class="nf-lcard__promoted">{{ __('listings.public.featured') }}</span>@endif
-        @if ($closes)<span>{{ __('listings.public.apply_until', ['date' => $closes->timezone(config('app.timezone'))->locale($locale)->translatedFormat('j M')]) }}</span>@endif
+        @if ($closes)<span>{{ __('listings.public.apply_until', ['date' => \App\Support\Bangla::shown($closes->timezone(config('app.timezone'))->locale($locale)->translatedFormat('j M'))]) }}</span>@endif
     </p>
 </article>

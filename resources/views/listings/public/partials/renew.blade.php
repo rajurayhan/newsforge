@@ -1,4 +1,4 @@
-<p class="nf-auth__intro">{{ __('listings.renew.intro', ['title' => $listing->title]) }}@if ($listing->expires_at?->isFuture()) {{ __('listings.renew.keeps', ['date' => $listing->expires_at->timezone(config('app.timezone'))->locale($locale)->translatedFormat('j F Y')]) }}@endif</p>
+<p class="nf-auth__intro">{{ __('listings.renew.intro', ['title' => $listing->title]) }}@if ($listing->expires_at?->isFuture()) {{ __('listings.renew.keeps', ['date' => \App\Support\Bangla::shown($listing->expires_at->timezone(config('app.timezone'))->locale($locale)->translatedFormat('j F Y'))]) }}@endif</p>
 @if ($offers === [])
     <p class="nf-account__empty">{{ __('listings.form.no_plans') }}</p>
 @else

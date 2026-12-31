@@ -1,6 +1,6 @@
 # Reader photos
 
-Readers who have an account can send the newsroom photos and video from **Send us photos** (`/trimite-foto`, or `/send-photos`; linked in the site footer and under *My account → My photos*). Nothing they send is public: files stay on the private disk until an editor adds a photo to the media library.
+Readers who have an account can send the newsroom photos and video from **Send us photos** (`/trimite-foto`, or `/send-photos` in English and Bangla; linked in the site footer and under *My account → My photos*). Nothing they send is public: files stay on the private disk until an editor adds a photo to the media library.
 
 ## What a reader sends
 

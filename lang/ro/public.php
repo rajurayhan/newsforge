@@ -15,6 +15,7 @@ return [
     'published_with' => 'Publicat cu Newsforge',
     'rights' => '© :year :name',
     'home' => 'Acasă',
+    'honeypot' => 'Site web',
     'errors' => [
         'status' => 'Eroare :code',
         'search_label' => 'Caută pe acest site',

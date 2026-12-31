@@ -2,7 +2,7 @@
 @if ($reason === AccessDecision::REGISTRATION)
     {{-- The registration wall (mockups/ScreenRegWallMobile): a free account, by e-mail link first. --}}
     <section class="nf-wall" aria-labelledby="wall-title">
-        <p class="nf-wall__count" role="status">{!! __('membership.paywall.read', ['used' => '<strong>'.$decision->used.'</strong>', 'limit' => $decision->limit, 'month' => e($month)]) !!}</p>
+        <p class="nf-wall__count" role="status">{!! __('membership.paywall.read', ['used' => '<strong>'.\App\Support\Bangla::shown($decision->used).'</strong>', 'limit' => \App\Support\Bangla::shown($decision->limit), 'month' => e($month)]) !!}</p>
         <h2 class="nf-wall__title" id="wall-title">{{ __('membership.paywall.register_title') }}</h2>
         <p class="nf-wall__text">{{ __('membership.paywall.register_text') }}</p>
         <form method="POST" action="{{ $link }}" class="nf-wall__form">
@@ -27,7 +27,7 @@
     {{-- The membership ask (mockups/ScreenPaywall), under the story's first paragraphs. --}}
     <section class="nf-wall" aria-labelledby="wall-title">
         @if ($reason === AccessDecision::METER)
-            <p class="nf-wall__count" role="status">{!! __('membership.paywall.read', ['used' => '<strong>'.$decision->used.'</strong>', 'limit' => $decision->limit, 'month' => e($month)]) !!}</p>
+            <p class="nf-wall__count" role="status">{!! __('membership.paywall.read', ['used' => '<strong>'.\App\Support\Bangla::shown($decision->used).'</strong>', 'limit' => \App\Support\Bangla::shown($decision->limit), 'month' => e($month)]) !!}</p>
         @else
             <span class="nf-label nf-label--premium">{{ __('content.public.premium_label') }}</span>
         @endif

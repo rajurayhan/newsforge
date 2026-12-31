@@ -25,4 +25,4 @@ The legal name and contact details come from the newsroom's identity. Everything
 
 ## The corrections page
 
-Every correction, clarification and update you publish on a story (see [Writing and publishing stories](stories.md)) also appears on the corrections page, newest first, with the public note and a link to the story: `/corecturi` (or `/en/corrections` in the English edition). It is linked from the footer and from the corrections box under each corrected story. A story that is taken down leaves the list.
+Every correction, clarification and update you publish on a story (see [Writing and publishing stories](stories.md)) also appears on the corrections page, newest first, with the public note and a link to the story: `/corecturi` (or `/corrections` in the English and Bangla editions). It is linked from the footer and from the corrections box under each corrected story. A story that is taken down leaves the list.

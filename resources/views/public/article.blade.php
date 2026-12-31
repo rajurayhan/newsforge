@@ -46,7 +46,7 @@
                     <p class="nf-byline__dates">
                         {{ __('content.public.published') }} <time datetime="{{ $article->published_at?->toIso8601String() }}">{{ $article->published_at?->timezone($tz)->locale($locale)->translatedFormat('j M Y, H:i') }}</time>
                         @if ($article->content_updated_at)· {{ __('content.public.updated') }} <time datetime="{{ $article->content_updated_at->toIso8601String() }}">{{ $article->content_updated_at->timezone($tz)->locale($locale)->translatedFormat('j M, H:i') }}</time>@endif
-                        · {{ trans_choice('content.public.read_time', $article->read_minutes, ['count' => $article->read_minutes]) }}
+                        · {{ \App\Support\Bangla::shown(trans_choice('content.public.read_time', $article->read_minutes, ['count' => $article->read_minutes])) }}
                     </p>
                 </div>
                 <div class="nf-article__actions"><x-save-button :article-id="$article->id" /></div>

@@ -6,6 +6,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Changed
 
+- The Bangla edition shows reader-facing pages in Bangla, including corrections, events, classifieds, jobs, tips, questions, photo submissions and cookie settings, with Bangla digits on counts, prices and form errors. The English edition keeps its own cookie and question pages.
 - The demo newsroom follows the main language you install with: in English, its front page, planning board and shared accounts are in English and the Romanian edition is under `/ro`. Its events, classifieds, jobs, tags, topics, image descriptions and biographies are in both languages.
 
 ## [1.2.0] - 2026-12-23

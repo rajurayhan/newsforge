@@ -151,6 +151,7 @@ return [
         'intro_classified' => 'Trimitem mesajul mai departe prin e-mail; vânzătorul vă răspunde direct. Nu păstrăm o copie. Nu plătiți niciodată în avans pentru ceva ce nu ați văzut.',
         'intro_job' => 'Trimitem aplicarea angajatorului prin e-mail și nu păstrăm o copie.',
         'message' => 'Mesaj',
+        'cv' => 'CV',
         'cv_help' => 'PDF, Word sau OpenDocument, maximum 5 MB.',
         'consent_event' => 'Sunt de acord ca numele, e-mailul și mesajul meu să fie trimise organizatorului.',
         'consent_classified' => 'Sunt de acord ca numele, e-mailul și mesajul meu să fie trimise vânzătorului.',

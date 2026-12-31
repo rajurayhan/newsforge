@@ -6,7 +6,7 @@
         @if ($sent)
             <div class="nf-tips__sent" role="status">
                 <h2>{{ __('tips.public.thanks') }}</h2>
-                <p>{{ __('tips.public.thanks_text', ['days' => $settings->retention_days]) }}</p>
+                <p>{{ __('tips.public.thanks_text', ['days' => \App\Support\Bangla::shown($settings->retention_days)]) }}</p>
             </div>
         @else
             <p class="nf-tips__intro">{{ __('tips.public.intro') }}</p>
@@ -17,7 +17,7 @@
                     <li>{{ __('tips.public.promise_no_trace') }}</li>
                     <li>{{ __('tips.public.promise_encrypted') }}</li>
                     <li>{{ __('tips.public.promise_who') }}</li>
-                    <li>{{ __('tips.public.promise_deleted', ['days' => $settings->retention_days]) }}</li>
+                    <li>{{ __('tips.public.promise_deleted', ['days' => \App\Support\Bangla::shown($settings->retention_days)]) }}</li>
                 </ul>
                 <p class="nf-tips__safer">
                     {{ __('tips.public.safer') }}
@@ -29,7 +29,7 @@
             @if ($tipErrors->any())
                 <div class="nf-tips__errors" role="alert">
                     <p>{{ __('tips.public.fix') }}</p>
-                    <ul>@foreach ($tipErrors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+                    <ul>@foreach ($tipErrors->all() as $error)<li>{{ \App\Support\Bangla::shown($error) }}</li>@endforeach</ul>
                 </div>
             @endif
 
@@ -51,11 +51,11 @@
                 <div class="nf-field">
                     <label for="tip-files">{{ __('tips.public.files') }} <span class="nf-field__optional">{{ __('tips.public.optional') }}</span></label>
                     <input id="tip-files" name="files[]" type="file" multiple aria-describedby="tip-files-help" @if ($tipErrors->has('files') || $tipErrors->has('files.*')) aria-invalid="true" @endif>
-                    <p class="nf-field__help" id="tip-files-help">{{ __('tips.public.files_help', ['count' => $maxFiles, 'mb' => $maxMb]) }}</p>
+                    <p class="nf-field__help" id="tip-files-help">{{ __('tips.public.files_help', ['count' => \App\Support\Bangla::shown($maxFiles), 'mb' => \App\Support\Bangla::shown($maxMb)]) }}</p>
                 </div>
                 <input type="hidden" name="t" value="{{ $token }}">
                 <div class="nf-tips__trap" aria-hidden="true">
-                    <label for="tip-website">Website</label>
+                    <label for="tip-website">{{ __('public.honeypot') }}</label>
                     <input id="tip-website" name="website" type="text" tabindex="-1" autocomplete="off">
                 </div>
                 <button type="submit" class="nf-tips__submit">{{ __('tips.public.send') }}</button>

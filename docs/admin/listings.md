@@ -2,7 +2,7 @@
 
 Readers post events, classified ads and jobs; the newsroom can post them too. For each kind you decide who may post: the newsroom only, readers with an account, or everyone, also without an account. Authors choose a **plan**, free or paid, that says what the listing costs and how long it stays up. A moderator approves listings before they go up.
 
-On the site each kind has its own section, in every edition: **/evenimente**, **/anunturi** and **/joburi** (in English **/events**, **/classifieds**, **/jobs**). Each listing has its own page, for example `/evenimente/12-concert-caritabil`; if its title changes, the old address redirects to the new one.
+On the site each kind has its own section, in every edition: **/evenimente**, **/anunturi** and **/joburi** (in English and Bangla **/events**, **/classifieds**, **/jobs**). Each listing has its own page, for example `/evenimente/12-concert-caritabil`; if its title changes, the old address redirects to the new one.
 
 ## What readers see
 

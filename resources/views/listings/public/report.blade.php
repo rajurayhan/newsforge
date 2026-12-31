@@ -3,7 +3,7 @@
         <h1 class="nf-auth__title">{{ __('listings.report_form.title') }}</h1>
         <p class="nf-auth__intro">{{ __('listings.report_form.intro') }}</p>
         <blockquote class="nf-reported"><p><strong>{{ $listing->title }}</strong></p><p>{{ \Illuminate\Support\Str::limit($listing->body, 300) }}</p><footer><a href="{{ $url }}">L-{{ $listing->id }}</a></footer></blockquote>
-        @if ($errors->any())<div class="nf-notice nf-notice--error" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+        @if ($errors->any())<div class="nf-notice nf-notice--error" role="alert"><ul>@foreach ($errors->all() as $error)<li>{{ \App\Support\Bangla::shown($error) }}</li>@endforeach</ul></div>@endif
         <form method="POST" action="{{ route('listings.report.store', $listing->id) }}" class="nf-auth__form" novalidate>
             @csrf
             <fieldset class="nf-field">
@@ -22,7 +22,7 @@
                 <div class="nf-field"><label for="report-email">{{ __('audience.fields.email') }}</label><input id="report-email" name="email" type="email" autocomplete="email" required maxlength="190" value="{{ old('email') }}" aria-describedby="report-email-help"><p class="nf-field__help" id="report-email-help">{{ __('listings.report_form.email_help') }}</p></div>
             @endunless
             <label class="nf-check"><input type="checkbox" name="good_faith" value="1" required @checked(old('good_faith'))> <span>{{ __('listings.report_form.good_faith') }}</span></label>
-            <div class="nf-tips__trap" aria-hidden="true"><label for="report-website">Website</label><input id="report-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="nf-tips__trap" aria-hidden="true"><label for="report-website">{{ __('public.honeypot') }}</label><input id="report-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <button type="submit" class="nf-button nf-button--primary nf-button--block">{{ __('listings.report_form.send') }}</button>
         </form>
     </div>

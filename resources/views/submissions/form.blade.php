@@ -11,7 +11,7 @@
             <p class="nf-listing__intro nf-questions__intro">{{ __('submissions.public.intro', ['newsroom' => $newsroom]) }}</p>
 
             @if ($errors->any())
-                <div class="nf-tips__errors" role="alert"><p>{{ __('submissions.public.fix') }}</p><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
+                <div class="nf-tips__errors" role="alert"><p>{{ __('submissions.public.fix') }}</p><ul>@foreach ($errors->all() as $error)<li>{{ \App\Support\Bangla::shown($error) }}</li>@endforeach</ul></div>
             @endif
 
             <form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="nf-tips__form nf-submit-form" novalidate>
@@ -19,7 +19,7 @@
                 <div class="nf-field">
                     <label for="s-files">{{ __('submissions.public.files') }}</label>
                     <input id="s-files" name="files[]" type="file" multiple required accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" aria-describedby="s-files-help" @if ($errors->has('files') || $errors->has('files.*')) aria-invalid="true" @endif>
-                    <p class="nf-field__help" id="s-files-help">{{ __('submissions.public.files_help', ['count' => \App\Modules\Submissions\Http\Controllers\SubmissionController::MAX_FILES, 'mb' => intdiv(\App\Modules\Submissions\Http\Controllers\SubmissionController::MAX_TOTAL_KB, 1024)]) }}</p>
+                    <p class="nf-field__help" id="s-files-help">{{ __('submissions.public.files_help', ['count' => \App\Support\Bangla::shown(\App\Modules\Submissions\Http\Controllers\SubmissionController::MAX_FILES), 'mb' => \App\Support\Bangla::shown(intdiv(\App\Modules\Submissions\Http\Controllers\SubmissionController::MAX_TOTAL_KB, 1024))]) }}</p>
                 </div>
                 <div class="nf-field">
                     <label for="s-title">{{ __('submissions.public.what') }}</label>

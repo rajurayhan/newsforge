@@ -20,7 +20,7 @@
             <p><a class="nf-button nf-button--primary" href="{{ $join }}">{{ __('membership.account.join') }}</a></p>
         @endif
     @else
-        @error('membership')<p class="nf-notice nf-notice--error" role="alert">{{ $message }}</p>@enderror
+        @error('membership')<p class="nf-notice nf-notice--error" role="alert">{{ \App\Support\Bangla::shown($message) }}</p>@enderror
         @if ($membership->status === MembershipStatus::PastDue || $membership->status === MembershipStatus::Paused)
             <form method="POST" action="{{ $action }}/pay" class="nf-notice nf-notice--warn">
                 @csrf

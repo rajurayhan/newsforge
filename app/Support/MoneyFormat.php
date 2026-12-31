@@ -8,8 +8,9 @@ use Brick\Money\Money;
 
 /**
  * Money as readers read it: "49 lei" or "49,50 lei" in Romanian, "€5" or
- * "RON 49.50" in English. Whole amounts drop the decimals, except on
- * documents such as invoices, which always show them (`exact`).
+ * "RON 49.50" in English, and Bangla digits on the Bangla edition. Whole
+ * amounts drop the decimals, except on documents such as invoices, which
+ * always show them (`exact`).
  */
 final class MoneyFormat
 {
@@ -25,6 +26,8 @@ final class MoneyFormat
             return $number.' lei';
         }
 
-        return $money->formatToLocale($locale === 'ro' ? 'ro_RO' : 'en_GB', hideFractionIfWhole: ! $exact);
+        $formatted = $money->formatToLocale($locale === 'ro' ? 'ro_RO' : 'en_GB', hideFractionIfWhole: ! $exact);
+
+        return $locale === 'bn' ? Bangla::digits($formatted) : $formatted;
     }
 }

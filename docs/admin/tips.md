@@ -1,6 +1,6 @@
 # Confidential tips
 
-Readers and sources send tips through the **tip page**: `/ponturi` (or `/en/tips`), linked from the footer as *Send us a tip*.
+Readers and sources send tips through the **tip page**: `/ponturi` (or `/tips` in English and Bangla), linked from the footer as *Send us a tip*.
 
 ## What the page protects
 

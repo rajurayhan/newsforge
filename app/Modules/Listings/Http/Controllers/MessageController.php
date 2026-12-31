@@ -36,7 +36,7 @@ final readonly class MessageController
             'message' => ['required', 'string', 'min:10', 'max:3000'],
             'cv' => ['nullable', 'file', 'max:5120', 'mimes:pdf,doc,docx,odt'],
             'consent' => ['accepted'],
-        ], [], ['message' => mb_strtolower((string) __('listings.contact.message')), 'cv' => 'CV', 'consent' => mb_strtolower((string) __('listings.contact.consent_short'))]);
+        ], [], ['message' => mb_strtolower((string) __('listings.contact.message')), 'cv' => mb_strtolower((string) __('listings.contact.cv')), 'consent' => mb_strtolower((string) __('listings.contact.consent_short'))]);
 
         // A robot fills the hidden field: it is told the message went, and nothing goes.
         if ($request->filled('website')) {

@@ -19,9 +19,10 @@ use Illuminate\Http\Request;
  */
 final readonly class QuestionController
 {
-    public function show(QuestionSettings $settings): View
+    public function show(Request $request, Editions $editions, QuestionSettings $settings): View
     {
         abort_unless($settings->enabled, 404);
+        $this->locale($request, $editions);
 
         return view('public.questions', ['sent' => session('question_sent') === true]);
     }
@@ -29,6 +30,7 @@ final readonly class QuestionController
     public function store(Request $request, AskQuestion $ask, Articles $articles, Editions $editions, QuestionSettings $settings, ReaderAccounts $readers): RedirectResponse
     {
         abort_unless($settings->enabled, 404);
+        $this->locale($request, $editions);
 
         $request->validateWithBag('question', [
             'question' => ['required', 'string', 'min:10', 'max:1000'],
@@ -51,5 +53,20 @@ final readonly class QuestionController
         }
 
         return back()->with('question_sent', true)->withFragment($request->filled('article_id') ? 'ask' : '');
+    }
+
+    private function locale(Request $request, Editions $editions): string
+    {
+        $edition = $request->route('edition');
+        $locale = $editions->default();
+
+        if (is_string($edition)) {
+            abort_unless($editions->isEnabled($edition) && $edition !== $locale, 404);
+            $locale = $edition;
+        }
+
+        app()->setLocale($locale);
+
+        return $locale;
     }
 }

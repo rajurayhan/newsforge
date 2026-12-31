@@ -11,5 +11,5 @@
             </li>
         @endforeach
     </ol>
-    <a class="nf-storyline-box__more" href="{{ $box->url }}">{{ trans_choice('storylines.public.all', $box->total, ['count' => $box->total]) }}</a>
+    <a class="nf-storyline-box__more" href="{{ $box->url }}">{{ \App\Support\Bangla::shown(trans_choice('storylines.public.all', $box->total, ['count' => $box->total])) }}</a>
 </aside>

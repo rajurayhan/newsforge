@@ -1,6 +1,6 @@
 # Reader questions
 
-Readers can ask the newsroom what they want to know: on the question page (`/intrebari`, or `/questions`) and, if you leave it on, in a short *What do you still want to know?* form at the end of every story. Questions are never published; they go to **Reader questions** in the menu (*Manage reader questions*: editor-in-chief, desk editors and the audience manager by default).
+Readers can ask the newsroom what they want to know: on the question page (`/intrebari`, or `/questions` in English and Bangla) and, if you leave it on, in a short *What do you still want to know?* form at the end of every story. Questions are never published; they go to **Reader questions** in the menu (*Manage reader questions*: editor-in-chief, desk editors and the audience manager by default).
 
 ## Working through the questions
 

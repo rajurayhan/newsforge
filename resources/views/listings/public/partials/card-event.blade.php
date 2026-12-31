@@ -9,7 +9,7 @@
         <h3 class="nf-lcard__title"><a href="{{ $listingPages->show($listing) }}">{{ $listing->title }}</a></h3>
         <p class="nf-lcard__meta">
             @php($day = $row['start']->timezone(config('app.timezone')))
-            <time datetime="{{ $row['start']->toIso8601String() }}"><span class="visually-hidden">{{ $day->locale($locale)->translatedFormat('l, j F') }}, </span>@if ($day->isToday()){{ __('listings.public.today') }}, @elseif ($day->isTomorrow()){{ __('listings.public.tomorrow') }}, @endif@include('listings.public.partials.when', ['start' => $row['start'], 'end' => $row['end']])</time>
+            <time datetime="{{ $row['start']->toIso8601String() }}"><span class="visually-hidden">{{ \App\Support\Bangla::shown($day->locale($locale)->translatedFormat('l, j F')) }}, </span>@if ($day->isToday()){{ __('listings.public.today') }}, @elseif ($day->isTomorrow()){{ __('listings.public.tomorrow') }}, @endif@include('listings.public.partials.when', ['start' => $row['start'], 'end' => $row['end']])</time>
             @if ($place !== '')<span>{{ $place }}</span>@endif
             @if ($listing->price === 0)<span>{{ __('listings.public.free_entry') }}</span>@elseif ($listing->price !== null)<span>{{ \App\Support\MoneyFormat::format($listing->money($listing->price), $locale) }}</span>@endif
         </p>
