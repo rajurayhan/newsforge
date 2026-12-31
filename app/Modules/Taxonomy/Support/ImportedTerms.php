@@ -8,7 +8,7 @@ use App\Modules\Taxonomy\Actions\SaveCategory;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use App\Modules\Taxonomy\Contracts\TaxonomyImport;
 use App\Modules\Taxonomy\Models\Category;
-use Illuminate\Support\Str;
+use App\Support\Bangla;
 
 final readonly class ImportedTerms implements TaxonomyImport
 {
@@ -16,7 +16,7 @@ final readonly class ImportedTerms implements TaxonomyImport
 
     public function category(string $name, ?string $slug, ?int $parentId, ?string $description, string $locale): int
     {
-        $slug = Str::slug($slug ?? '') ?: (Str::slug($name) ?: 'categorie');
+        $slug = Bangla::slug($slug ?? '') ?: (Bangla::slug($name) ?: 'categorie');
         $existing = Category::query()->where('parent_id', $parentId)->whereRaw('slug->>? = ?', [$locale, $slug])->first();
 
         if ($existing instanceof Category) {

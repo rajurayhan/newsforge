@@ -1,0 +1,47 @@
+# A Bangla newsroom on Coolify
+
+One container runs nginx, PHP-FPM, Horizon, Reverb and the scheduler; PostgreSQL and Redis run beside it. Plan for at least 2 vCPU and 4 GB of memory (the image build is the heaviest part).
+
+## Deploy
+
+1. In Coolify: **New resource → your repository → branch `bangla` → build pack Docker Compose**, file `/docker-compose.yml`.
+2. Set the domain of the `app` service to `https://your-domain` (container port 80), and point the domain's DNS at the server.
+3. Set the variables below. `REVERB_APP_KEY` and `SITE_DOMAIN` must also be available at **build** time.
+
+   | Variable | Value |
+   |---|---|
+   | `SITE_DOMAIN` | `news.example.com` (no `https://`) |
+   | `APP_KEY` | `echo "base64:$(openssl rand -base64 32)"` |
+   | `DB_PASSWORD` | `openssl rand -hex 24` |
+   | `REVERB_APP_KEY` | `openssl rand -hex 16` |
+   | `REVERB_APP_SECRET` | `openssl rand -hex 32` |
+   | `APP_NAME`, `MAIL_*` | the newsroom's name and mail server |
+
+   Keep `APP_KEY` safe and never change it: stored credentials are encrypted with it.
+4. Deploy, then read the setup token in the app's log and open `https://your-domain/install`. Choose **bn** as the main language: it cannot be changed later.
+5. Set up two-factor authentication at the first sign-in.
+
+Later deploys run the migrations by themselves. Back up the `db` and `storage` volumes; `storage` holds the images and the marker that says the site is installed.
+
+## Drafts from n8n
+
+Make a key in **Settings → API and webhooks** with *write* for articles and images, then:
+
+```http
+POST https://your-domain/api/v1/articles
+Authorization: Bearer <key>
+Content-Type: application/json
+
+{"headline": "…", "standfirst": "…", "body_html": "<p>…</p>", "locale": "bn", "slug": "short-english-address", "category_id": 1, "tags": ["…"]}
+```
+
+The API only makes drafts. An editor publishes them.
+
+## What the Bangla edition adds
+
+- `NEWSFORGE_LOCALES` chooses the languages a site can publish in.
+- Reader-facing text in `lang/bn`. Anything missing there, and the admin, is shown in English.
+- Noto Sans and Noto Serif Bengali, self-hosted.
+- Readable addresses from Bangla headlines (`App\Support\Bangla`).
+- PostgreSQL search that finds a word's longer forms and both spellings of য়, ড় and ঢ়. It matches word beginnings; it is not a full stemmer.
+- Bangla digits and month names in dates.

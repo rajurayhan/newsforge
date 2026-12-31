@@ -70,3 +70,13 @@ a {
 :root[data-bs-theme='dark'] .nf-label--live {
     color: #FFFFFF;
 }
+
+// Bangla: spaced-out letters break the headline stroke, and the vowel signs
+// above and below need more room between lines.
+:lang(bn) {
+    letter-spacing: 0 !important;
+}
+
+:lang(bn) :is(h1, h2, h3) {
+    line-height: 1.35;
+}

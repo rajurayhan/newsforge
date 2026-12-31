@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Storylines\Actions;
 
 use App\Modules\Storylines\Models\Storyline;
+use App\Support\Bangla;
 use Illuminate\Support\Str;
 
 /** Creates or changes a storyline; a new slug keeps the old one as a redirect. */
@@ -13,7 +14,7 @@ final readonly class SaveStoryline
     /** @param  array{title: string, slug: string|null, summary: string|null, status: string, locale: string}  $data */
     public function handle(Storyline $storyline, array $data, ?int $userId = null): Storyline
     {
-        $slug = $this->unique(Str::slug($data['slug'] ?? '') ?: Str::slug($data['title']) ?: 'cronologie', $data['locale'], $storyline->exists ? $storyline->id : null);
+        $slug = $this->unique(Bangla::slug($data['slug'] ?? '') ?: Bangla::slug($data['title']) ?: 'cronologie', $data['locale'], $storyline->exists ? $storyline->id : null);
 
         if ($storyline->exists && $storyline->slug !== $slug && $storyline->locale === $data['locale']) {
             $storyline->previous_slugs = array_values(array_unique([...$storyline->previous_slugs, $storyline->slug]));

@@ -54,7 +54,7 @@ return [
     'editions' => [
         // Interface languages shipped at 1.0 (PLAN › Language editions). The default
         // edition is at the bare URL, the others under /{locale}.
-        'locales' => ['ro', 'en'],
+        'locales' => array_values(array_filter(array_map(trim(...), explode(',', (string) env('NEWSFORGE_LOCALES', 'ro,en'))))),
     ],
 
     // This install is the public demo (demo.newsforge.eu): `newsforge:demo --reset` may wipe it, nightly.

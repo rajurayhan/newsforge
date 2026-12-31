@@ -8,10 +8,10 @@ use App\Modules\Content\Body\Document;
 use App\Modules\Content\Models\Page;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
+use App\Support\Bangla;
 use App\Support\Romanian;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\ConnectionInterface;
-use Illuminate\Support\Str;
 
 /**
  * Creates or changes a page in every edition. A published page claims its
@@ -37,7 +37,7 @@ final readonly class SavePage
                 $page->setTranslation('title', $locale, Romanian::commas(trim($title)));
                 $typed = $data['slug'][$locale] ?? null;
                 $current = $page->getTranslation('slug', $locale, false);
-                $page->setTranslation('slug', $locale, Str::slug(is_string($typed) && $typed !== '' ? $typed : (is_string($current) && $current !== '' ? $current : $title)));
+                $page->setTranslation('slug', $locale, Bangla::slug(is_string($typed) && $typed !== '' ? $typed : (is_string($current) && $current !== '' ? $current : $title)));
 
                 if (array_key_exists($locale, $data['body'] ?? [])) {
                     $page->setTranslation('body', $locale, Document::normalise($data['body'][$locale]));

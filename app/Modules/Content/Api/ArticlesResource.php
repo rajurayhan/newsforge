@@ -67,6 +67,7 @@ final readonly class ArticlesResource implements ApiResource
                 Field::make('url', 'string')->nullable(),
                 Field::make('headline', 'string')->writable(required: true)->max(300)->example('Apa caldă revine în cartierul Neptun'),
                 Field::make('subheadline', 'string')->writable()->nullable()->max(300),
+                Field::make('slug', 'string')->writable()->nullable()->max(160)->example('hot-water-returns'),
                 Field::make('standfirst', 'text')->writable()->nullable()->max(1000)->example('Locuitorii au din nou apă caldă după trei zile.'),
                 Field::make('body_html', 'text')->writable()->nullable()->max(500_000)->example('<p>Furnizorul a reluat livrarea…</p>'),
                 Field::make('full_text', 'boolean'),
@@ -216,7 +217,7 @@ final readonly class ArticlesResource implements ApiResource
      * The fields sent, as SaveArticle takes them.
      *
      * @param  array<string, mixed>  $data
-     * @return array{headline?: string, subheadline?: string|null, standfirst?: string|null, body?: array<mixed>|null, genre?: string, category_id?: int|null, lead_media_id?: int|null, tags?: list<string>, topic_ids?: list<int>, author_ids?: list<int>, seo_title?: string|null, seo_description?: string|null, is_premium?: bool}
+     * @return array{headline?: string, slug?: string|null, subheadline?: string|null, standfirst?: string|null, body?: array<mixed>|null, genre?: string, category_id?: int|null, lead_media_id?: int|null, tags?: list<string>, topic_ids?: list<int>, author_ids?: list<int>, seo_title?: string|null, seo_description?: string|null, is_premium?: bool}
      */
     private function fields(array $data): array
     {
@@ -231,6 +232,10 @@ final readonly class ArticlesResource implements ApiResource
 
         if (is_string($data['genre'] ?? null)) {
             $fields['genre'] = $data['genre'];
+        }
+
+        if (array_key_exists('slug', $data)) {
+            $fields['slug'] = $text($data['slug']);
         }
 
         if (array_key_exists('subheadline', $data)) {
@@ -314,6 +319,7 @@ final readonly class ArticlesResource implements ApiResource
             'status' => $article->status->value,
             'url' => $article->isPublished() ? $this->slugs->url(Article::TYPE, $article->id, $locale) : null,
             'headline' => $article->headline,
+            'slug' => $article->slug,
             'subheadline' => $article->subheadline,
             'standfirst' => $article->standfirst,
             'body_html' => $this->renderer->html($article->body, $locale, $limit),

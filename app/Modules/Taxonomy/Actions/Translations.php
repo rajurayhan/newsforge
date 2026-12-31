@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Taxonomy\Actions;
 
+use App\Support\Bangla;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
 
 /**
  * Copies a form's per-edition texts onto a translatable term and sets each
@@ -43,7 +43,7 @@ final class Translations
 
             $typed = is_array($slugs) && is_string($slugs[$locale] ?? null) && $slugs[$locale] !== '' ? $slugs[$locale] : null;
             $current = $term->getTranslation('slug', (string) $locale, false);
-            $term->setTranslation('slug', (string) $locale, Str::slug($typed ?? (is_string($current) && $current !== '' ? $current : $name)));
+            $term->setTranslation('slug', (string) $locale, Bangla::slug($typed ?? (is_string($current) && $current !== '' ? $current : $name)));
         }
     }
 }

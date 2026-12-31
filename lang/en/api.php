@@ -174,6 +174,7 @@ return [
                 'status' => 'draft, scheduled or published (lists and reads give published stories only).',
                 'url' => 'Its public address (null for a draft).',
                 'headline' => 'The headline.',
+                'slug' => 'The story’s address. Blank: made from the headline.',
                 'subheadline' => 'The line under the headline.',
                 'standfirst' => 'The summary under the headline.',
                 'body_html' => 'The text as HTML. Read: as the page shows it (the teaser when full_text is false). Write: paragraphs, headings, lists, quotes, tables, links and <img data-nf-media="{media id}">; anything else is dropped.',

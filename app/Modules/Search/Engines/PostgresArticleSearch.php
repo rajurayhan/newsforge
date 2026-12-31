@@ -10,6 +10,7 @@ use App\Modules\Search\Contracts\ArticleSearch;
 use App\Modules\Search\Data\SearchQuery;
 use App\Modules\Search\Data\SearchResult;
 use App\Modules\Search\Data\SearchSort;
+use App\Support\Bangla;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Query\Builder;
@@ -38,19 +39,20 @@ final readonly class PostgresArticleSearch implements ArticleSearch
 
     public function search(SearchQuery $query): SearchResult
     {
-        $text = Str::squish($query->text);
+        $text = Str::squish($query->locale === 'bn' ? Bangla::fold($query->text) : $query->text);
         $perPage = max(1, min($query->perPage, 100));
         $offset = (max(1, $query->page) - 1) * $perPage;
         $config = self::config($query->locale);
         $approximate = false;
+        [$parser, $terms] = $query->locale === 'bn' ? ['to_tsquery(?::regconfig, ?)', self::endings($text)] : ['websearch_to_tsquery(?::regconfig, unaccent(?))', $text];
 
         if ($text === '') {
             $base = $this->filtered($query)->latest('published_at');
         } else {
-            $base = $this->filtered($query)->whereRaw('document @@ websearch_to_tsquery(?::regconfig, unaccent(?))', [$config, $text]);
+            $base = $this->filtered($query)->whereRaw('document @@ '.$parser, [$config, $terms]);
             $base = $query->sort === SearchSort::Newest
                 ? $base->latest('published_at')
-                : $base->orderByRaw('ts_rank_cd(document, websearch_to_tsquery(?::regconfig, unaccent(?)), 32) DESC', [$config, $text])->latest('published_at');
+                : $base->orderByRaw('ts_rank_cd(document, '.$parser.', 32) DESC', [$config, $terms])->latest('published_at');
 
             if (! (clone $base)->exists()) {
                 $approximate = true;
@@ -127,9 +129,18 @@ final readonly class PostgresArticleSearch implements ArticleSearch
         return $drift;
     }
 
+    /** PostgreSQL has no Bangla stemmer: each word also finds its longer forms (নির্বাচন finds নির্বাচনের). */
+    private static function endings(string $text): string
+    {
+        preg_match_all('/[\p{L}\p{M}\p{N}]+/u', $text, $words);
+
+        return implode(' & ', array_map(static fn (string $word): string => "'".$word."'".(mb_strlen($word) > 2 ? ':*' : ''), $words[0]));
+    }
+
     private function write(ArticleDocument $document): void
     {
         $config = self::config($document->locale);
+        $fold = static fn (string $text): string => $document->locale === 'bn' ? Bangla::fold($text) : $text;
 
         $this->db->statement(
             'INSERT INTO article_search (article_id, locale, genre, is_premium, published_at, headline_folded, checksum, indexed_at, category_ids, author_ids, document)
@@ -140,9 +151,9 @@ final readonly class PostgresArticleSearch implements ArticleSearch
                  published_at = EXCLUDED.published_at, headline_folded = EXCLUDED.headline_folded, checksum = EXCLUDED.checksum,
                  indexed_at = EXCLUDED.indexed_at, category_ids = EXCLUDED.category_ids, author_ids = EXCLUDED.author_ids, document = EXCLUDED.document',
             [
-                $document->id, $document->locale, $document->genre, $document->isPremium, $document->publishedAt, mb_substr($document->headline, 0, 400), $document->checksum(),
+                $document->id, $document->locale, $document->genre, $document->isPremium, $document->publishedAt, mb_substr($fold($document->headline), 0, 400), $document->checksum(),
                 '{'.implode(',', $document->categoryIds).'}', '{'.implode(',', $document->authorIds).'}',
-                $config, $document->headline, $config, $document->standfirst, $config, implode(' ', [...$document->authors, ...$document->tags]), $config, mb_substr($document->text, 0, 500_000),
+                $config, $fold($document->headline), $config, $fold($document->standfirst), $config, $fold(implode(' ', [...$document->authors, ...$document->tags])), $config, mb_substr($fold($document->text), 0, 500_000),
             ],
         );
     }

@@ -32,7 +32,7 @@ final readonly class LaravelAiSpeaker implements SpeechSynthesizer
     private const array DRIVERS = ['elevenlabs' => 'eleven'];
 
     /** The languages the newsroom publishes in, for the voice's instructions. */
-    private const array LANGUAGES = ['ro' => 'Romanian', 'en' => 'English'];
+    private const array LANGUAGES = ['ro' => 'Romanian', 'en' => 'English', 'bn' => 'Bangla (Bangladesh)'];
 
     public function __construct(private DriverConfig $config) {}
 

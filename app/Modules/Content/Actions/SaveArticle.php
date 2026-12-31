@@ -12,6 +12,7 @@ use App\Modules\Content\Data\StoryContentChanged;
 use App\Modules\Content\Models\Article;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use App\Modules\Taxonomy\Contracts\Terms;
+use App\Support\Bangla;
 use App\Support\Romanian;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\ConnectionInterface;
@@ -78,7 +79,7 @@ final readonly class SaveArticle
                 $article->created_by = $userId;
             }
 
-            $slug = Str::slug(Romanian::commas((string) ($data['slug'] ?? ''))) ?: ($creating || $article->slug === '' ? Str::slug($article->headline) : $article->slug);
+            $slug = Bangla::slug(Romanian::commas((string) ($data['slug'] ?? ''))) ?: ($creating || $article->slug === '' ? Bangla::slug($article->headline) : $article->slug);
             $article->slug = mb_substr($slug, 0, 160) ?: 'articol';
             $article->save();
 

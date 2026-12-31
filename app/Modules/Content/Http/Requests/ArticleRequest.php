@@ -12,10 +12,10 @@ use App\Modules\Content\Support\KeyPointList;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Taxonomy\Contracts\MediaTopics;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
+use App\Support\Bangla;
 use Closure;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 final class ArticleRequest extends FormRequest
@@ -67,7 +67,7 @@ final class ArticleRequest extends FormRequest
         return [function (Validator $validator): void {
             $article = $this->route('article');
             $article = $article instanceof Article ? $article : null;
-            $slug = $this->filled('slug') ? $this->string('slug')->value() : ($article?->slug ?: Str::slug($this->string('headline')->value()));
+            $slug = $this->filled('slug') ? $this->string('slug')->value() : ($article?->slug ?: Bangla::slug($this->string('headline')->value()));
             $locale = $article instanceof Article ? $article->locale : ($this->filled('locale') ? $this->string('locale')->value() : resolve(Editions::class)->default());
 
             if ($slug !== '' && ! resolve(SlugRegistry::class)->isAvailable($locale, $slug, Article::TYPE, $article?->id)) {

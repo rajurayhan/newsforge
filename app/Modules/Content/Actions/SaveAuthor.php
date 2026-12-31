@@ -7,9 +7,9 @@ namespace App\Modules\Content\Actions;
 use App\Modules\Content\Models\Author;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
+use App\Support\Bangla;
 use App\Support\Romanian;
 use Illuminate\Database\ConnectionInterface;
-use Illuminate\Support\Str;
 
 /**
  * Creates or changes a byline and claims its page in every edition:
@@ -42,7 +42,7 @@ final readonly class SaveAuthor
                 }
             }
 
-            $slug = Str::slug((string) ($data['slug'] ?? '')) ?: ($author->slug ?? '') ?: Str::slug($author->name);
+            $slug = Bangla::slug((string) ($data['slug'] ?? '')) ?: ($author->slug ?? '') ?: Bangla::slug($author->name);
             $base = $slug;
             $n = 2;
 

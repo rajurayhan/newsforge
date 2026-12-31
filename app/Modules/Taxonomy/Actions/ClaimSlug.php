@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Taxonomy\Actions;
 
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
-use Illuminate\Support\Str;
+use App\Support\Bangla;
 
 /**
  * A free path for a record: the one asked for, or, when it was generated from
@@ -21,7 +21,7 @@ final readonly class ClaimSlug
      */
     public function handle(string $type, int $id, string $locale, string $segment, string $prefix = '', bool $generated = true): string
     {
-        $segment = Str::slug($segment) ?: $type.'-'.$id;
+        $segment = Bangla::slug($segment) ?: $type.'-'.$id;
         $candidate = $segment;
         $n = 2;
 

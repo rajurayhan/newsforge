@@ -9,12 +9,12 @@ use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Podcasts\Actions\SavePodcast;
 use App\Modules\Podcasts\Models\Podcast;
 use App\Modules\Podcasts\Support\Categories;
+use App\Support\Bangla;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 /** Admin → Podcasts (podcasts.manage): the shows, each with its feed. */
@@ -74,7 +74,7 @@ final readonly class PodcastController
     /** @return array{slug: string, title: string, description: string, author: string, owner_email: string|null, language: string, category: string, explicit: bool, type: string, is_active: bool} */
     private function validated(Request $request, Editions $editions, ?Podcast $podcast): array
     {
-        $request->merge(['slug' => Str::slug($request->string('slug')->trim()->value() ?: $request->string('title')->value())]);
+        $request->merge(['slug' => Bangla::slug($request->string('slug')->trim()->value() ?: $request->string('title')->value())]);
         $request->validate([
             'title' => ['required', 'string', 'max:200'],
             'slug' => ['required', 'alpha_dash:ascii', 'max:120', Rule::unique('podcasts', 'slug')->ignore($podcast?->id)],

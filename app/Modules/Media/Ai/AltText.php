@@ -21,7 +21,7 @@ final readonly class AltText implements FeatureBench
 
     public const int MAX = 250;
 
-    public const array LANGUAGES = ['ro' => 'Romanian', 'en' => 'English', 'hu' => 'Hungarian', 'de' => 'German', 'fr' => 'French', 'uk' => 'Ukrainian', 'bg' => 'Bulgarian'];
+    public const array LANGUAGES = ['ro' => 'Romanian', 'en' => 'English', 'bn' => 'Bangla (Bangladesh)', 'hu' => 'Hungarian', 'de' => 'German', 'fr' => 'French', 'uk' => 'Ukrainian', 'bg' => 'Bulgarian'];
 
     /** The test bench has no picture: it shows the alt text written from a caption alone. */
     public function request(string $sample, string $locale): AiRequest

@@ -22,6 +22,7 @@ use App\Modules\Search\Contracts\SearchPages;
 use App\Modules\Submissions\Contracts\SubmissionPage;
 use App\Modules\Taxonomy\Contracts\Terms;
 use App\Modules\Tips\Contracts\TipPage;
+use App\Support\Bangla;
 use App\View\Components\ConsentBanner;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
@@ -100,7 +101,7 @@ final class PublicChrome
             'tdmReserved' => $this->tdm->reserved(),
             'tdmPolicy' => $this->tdm->policyUrl(),
             'trust' => $this->pages->trustLinks($locale),
-            'today' => $now instanceof CarbonImmutable ? $now->isoFormat('dddd, D MMMM YYYY') : '',
+            'today' => $now instanceof CarbonImmutable ? ($now->locale === 'bn' ? Bangla::digits($now->isoFormat('dddd, D MMMM YYYY')) : $now->isoFormat('dddd, D MMMM YYYY')) : '',
         ];
     }
 }

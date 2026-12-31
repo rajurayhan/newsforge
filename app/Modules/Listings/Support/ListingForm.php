@@ -6,6 +6,7 @@ namespace App\Modules\Listings\Support;
 
 use App\Modules\Listings\Models\Listing;
 use App\Modules\Listings\Models\ListingCategory;
+use App\Support\Bangla;
 use Brick\Math\RoundingMode;
 use Brick\Money\Money;
 use Carbon\CarbonImmutable;
@@ -113,7 +114,7 @@ final class ListingForm
 
         $values = [
             'title' => $title,
-            'slug' => Str::limit(Str::slug($title), 120, '') ?: $type,
+            'slug' => Str::limit(Bangla::slug($title), 120, '') ?: $type,
             'body' => self::body($request->string('body')->value()),
             'category_id' => $request->filled('category_id') ? $request->integer('category_id') : null,
             'contact_name' => $request->string('contact_name')->trim()->value(),

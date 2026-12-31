@@ -9,7 +9,7 @@ return new class extends SettingsMigration
     public function up(): void
     {
         $locale = config('app.locale');
-        $default = is_string($locale) && in_array($locale, ['ro', 'en'], true) ? $locale : 'ro';
+        $default = is_string($locale) && in_array($locale, config()->array('newsforge.editions.locales'), true) ? $locale : 'ro';
         $name = config('app.name');
 
         $this->migrator->add('editions.default_locale', $default);

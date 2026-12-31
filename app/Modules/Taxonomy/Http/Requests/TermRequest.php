@@ -10,11 +10,11 @@ use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use App\Modules\Taxonomy\Models\Category;
 use App\Modules\Taxonomy\Models\Tag;
 use App\Modules\Taxonomy\Models\Topic;
+use App\Support\Bangla;
 use Closure;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Str;
 
 /**
  * A category, tag or topic form: texts per edition, and an address per
@@ -73,7 +73,7 @@ final class TermRequest extends FormRequest
                 $typed = $this->input('slug.'.$locale);
                 $name = $this->input($this->nameField().'.'.$locale);
                 $current = $term instanceof Model && method_exists($term, 'getTranslation') ? $term->getTranslation('slug', $locale, false) : null;
-                $segment = is_string($typed) && $typed !== '' ? $typed : (is_string($current) && $current !== '' ? $current : (is_string($name) ? Str::slug($name) : ''));
+                $segment = is_string($typed) && $typed !== '' ? $typed : (is_string($current) && $current !== '' ? $current : (is_string($name) ? Bangla::slug($name) : ''));
 
                 // Generated addresses get a free "-2" variant on save; typed ones must be free now.
                 if ($segment === '' || (! is_string($typed) || $typed === '') && $this->type() !== Category::TYPE) {

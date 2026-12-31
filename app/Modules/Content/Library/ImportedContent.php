@@ -18,10 +18,10 @@ use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\Author;
 use App\Modules\Content\Models\Page;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
+use App\Support\Bangla;
 use App\Support\Romanian;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Str;
 
 final readonly class ImportedContent implements ContentImport
 {
@@ -36,7 +36,7 @@ final readonly class ImportedContent implements ContentImport
     public function author(ImportedAuthor $author): int
     {
         $email = $author->email !== null && filter_var($author->email, FILTER_VALIDATE_EMAIL) ? mb_strtolower($author->email) : null;
-        $slug = Str::slug($author->slug ?? '') ?: Str::slug($author->name);
+        $slug = Bangla::slug($author->slug ?? '') ?: Bangla::slug($author->name);
         $existing = Author::query()
             ->when($email !== null, static fn (Builder $q): Builder => $q->whereRaw('lower(email) = ?', [$email]), static fn (Builder $q): Builder => $q->where('slug', $slug))
             ->first();
@@ -57,7 +57,7 @@ final readonly class ImportedContent implements ContentImport
 
     public function article(ImportedArticle $article): int
     {
-        $slug = $this->freeSlug($article->locale, Str::slug(Romanian::commas($article->slug ?? '')) ?: Str::slug($article->headline), Article::TYPE);
+        $slug = $this->freeSlug($article->locale, Bangla::slug(Romanian::commas($article->slug ?? '')) ?: Bangla::slug($article->headline), Article::TYPE);
         $saved = $this->saveArticle->handle(new Article, [
             'headline' => mb_substr(trim($article->headline), 0, 300) ?: '—',
             'standfirst' => $article->standfirst !== null && trim($article->standfirst) !== '' ? mb_substr(trim($article->standfirst), 0, 600) : null,
@@ -93,7 +93,7 @@ final readonly class ImportedContent implements ContentImport
 
     public function page(ImportedPage $page): int
     {
-        $slug = $this->freeSlug($page->locale, Str::slug($page->slug ?? '') ?: Str::slug($page->title), Page::TYPE);
+        $slug = $this->freeSlug($page->locale, Bangla::slug($page->slug ?? '') ?: Bangla::slug($page->title), Page::TYPE);
         $saved = $this->savePage->handle(new Page, [
             'title' => [$page->locale => mb_substr(trim($page->title), 0, 200) ?: '—'],
             'slug' => [$page->locale => $slug],

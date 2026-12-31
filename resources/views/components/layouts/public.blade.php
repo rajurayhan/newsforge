@@ -45,7 +45,7 @@
     @if ($description)<meta property="og:description" content="{{ $description }}">@endif
     @if ($canonical)<meta property="og:url" content="{{ $canonical }}">@endif
     @if ($newsroom)<meta property="og:site_name" content="{{ $newsroom->name }}">@endif
-    <meta property="og:locale" content="{{ $locale === 'ro' ? 'ro_RO' : 'en_GB' }}">
+    <meta property="og:locale" content="{{ ['ro' => 'ro_RO', 'bn' => 'bn_BD'][$locale] ?? 'en_GB' }}">
     @if ($image)<meta property="og:image" content="{{ $image }}"><meta name="twitter:card" content="summary_large_image">@endif
     <meta name="theme-color" content="#FAF9F7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
@@ -175,7 +175,7 @@
                 @endif
             </div>
             <div class="nf-container nf-site-footer__legal">
-                <p>{{ __('public.rights', ['year' => now()->year, 'name' => $newsroom->legalName ?? $newsroom->name]) }}@if ($newsroom->address) · {{ $newsroom->address }}@endif</p>
+                <p>{{ __('public.rights', ['year' => $locale === 'bn' ? \App\Support\Bangla::digits((string) now()->year) : now()->year, 'name' => $newsroom->legalName ?? $newsroom->name]) }}@if ($newsroom->address) · {{ $newsroom->address }}@endif</p>
                 @if ($c['cookies'] ?? null)<p><a href="{{ $c['cookies'] }}">{{ __('consent.footer') }}</a></p>@endif
                 @include('push.footer', ['push' => $c['push'] ?? null, 'locale' => $c['locale'] ?? app()->getLocale(), 'reader' => $c['reader'] ?? null])
                 @if ($newsroom->showPoweredBy)<p class="nf-site-footer__powered"><a href="https://newsforge.eu/">{{ __('public.published_with') }}</a></p>@endif

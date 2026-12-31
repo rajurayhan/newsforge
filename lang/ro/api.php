@@ -174,6 +174,7 @@ return [
                 'status' => 'draft, scheduled sau published (listele și citirea dau doar articole publicate).',
                 'url' => 'Adresa publică (null pentru o ciornă).',
                 'headline' => 'Titlul.',
+                'slug' => 'Adresa articolului. Gol: se face din titlu.',
                 'subheadline' => 'Rândul de sub titlu.',
                 'standfirst' => 'Rezumatul de sub titlu.',
                 'body_html' => 'Textul, ca HTML. La citire: cum îl arată pagina (doar începutul când full_text e false). La scriere: paragrafe, intertitluri, liste, citate, tabele, linkuri și <img data-nf-media="{id imagine}">; restul se lasă deoparte.',

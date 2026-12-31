@@ -13,7 +13,7 @@ use App\Modules\Taxonomy\Models\Category;
 use App\Modules\Taxonomy\Models\Tag;
 use App\Modules\Taxonomy\Models\Topic;
 use App\Modules\Taxonomy\Support\CategoryTree;
-use Illuminate\Support\Str;
+use App\Support\Bangla;
 
 final readonly class EloquentTerms implements Terms
 {
@@ -95,7 +95,7 @@ final readonly class EloquentTerms implements Terms
 
         foreach (array_unique(array_filter(array_map(trim(...), $names))) as $name) {
             $tag = Tag::query()->whereRaw('lower(name->>?) = ?', [$locale, mb_strtolower($name)])->first()
-                ?? Tag::query()->whereRaw('slug->>? = ?', [$locale, Str::slug($name)])->first()
+                ?? Tag::query()->whereRaw('slug->>? = ?', [$locale, Bangla::slug($name)])->first()
                 ?? $this->save->handle(new Tag, ['name' => [$locale => $name]]);
             $ids[] = $tag->id;
         }

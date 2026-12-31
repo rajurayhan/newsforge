@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Modules\Podcasts\Models;
 
+use App\Support\Bangla;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Str;
 
 /**
  * @property int $id
@@ -49,7 +49,7 @@ final class Episode extends Model
 
     public function url(): string
     {
-        return url('podcast/'.$this->podcast->slug.'/'.$this->id.'-'.(Str::slug($this->title) ?: 'episod'));
+        return url('podcast/'.$this->podcast->slug.'/'.$this->id.'-'.(Bangla::slug($this->title) ?: 'episod'));
     }
 
     public function audioUrl(): string

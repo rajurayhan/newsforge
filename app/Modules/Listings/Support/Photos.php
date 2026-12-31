@@ -6,6 +6,7 @@ namespace App\Modules\Listings\Support;
 
 use App\Modules\Listings\Models\Listing;
 use App\Modules\Platform\Contracts\MediaDisks;
+use App\Support\Bangla;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -31,7 +32,7 @@ final readonly class Photos
                 'image/webp' => 'webp',
                 default => 'jpg',
             };
-            $name = Str::limit(Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)), 80, '') ?: 'foto';
+            $name = Str::limit(Bangla::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)), 80, '') ?: 'foto';
 
             $listing->addMedia($file)->usingName($name)->usingFileName($name.'.'.$extension)
                 ->storingConversionsOnDisk($this->disks->publicDisk())

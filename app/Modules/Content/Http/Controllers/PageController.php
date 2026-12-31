@@ -9,10 +9,10 @@ use App\Modules\Content\Models\Page;
 use App\Modules\Content\Support\TrustRoles;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
+use App\Support\Bangla;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
@@ -90,7 +90,7 @@ final class PageController
             'is_published' => ['boolean'],
         ]);
 
-        $slug = $request->filled('slug') ? $request->string('slug')->value() : Str::slug($request->string('title')->value());
+        $slug = $request->filled('slug') ? $request->string('slug')->value() : Bangla::slug($request->string('title')->value());
 
         if ($request->boolean('is_published') && $slug !== '' && ! resolve(SlugRegistry::class)->isAvailable($locale, $slug, Page::TYPE, $page?->id)) {
             throw ValidationException::withMessages(['slug' => __('content.articles.slug_taken', ['path' => '/'.$slug])]);

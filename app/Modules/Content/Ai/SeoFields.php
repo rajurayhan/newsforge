@@ -29,7 +29,7 @@ final readonly class SeoFields implements FeatureBench
     /** The longest stretch of the story sent along. */
     public const int TEXT_LIMIT = 12_000;
 
-    public const array LANGUAGES = ['ro' => 'Romanian', 'en' => 'English', 'hu' => 'Hungarian', 'de' => 'German', 'fr' => 'French', 'uk' => 'Ukrainian', 'bg' => 'Bulgarian'];
+    public const array LANGUAGES = ['ro' => 'Romanian', 'en' => 'English', 'bn' => 'Bangla (Bangladesh)', 'hu' => 'Hungarian', 'de' => 'German', 'fr' => 'French', 'uk' => 'Ukrainian', 'bg' => 'Bulgarian'];
 
     public function request(string $sample, string $locale): AiRequest
     {

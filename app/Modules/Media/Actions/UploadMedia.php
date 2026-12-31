@@ -9,6 +9,7 @@ use App\Modules\Media\Support\ContentCredentials;
 use App\Modules\Media\Support\Iptc;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Platform\Contracts\MediaDisks;
+use App\Support\Bangla;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
@@ -82,7 +83,7 @@ final readonly class UploadMedia
             'image/gif' => 'gif',
             default => 'jpg',
         };
-        $slug = Str::slug($name);
+        $slug = Bangla::slug($name);
 
         return ($slug !== '' ? mb_substr($slug, 0, 80) : 'imagine').'.'.$extension;
     }

@@ -11,7 +11,7 @@ use App\Modules\Content\Ai\Translation;
 use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\ArticleTranslation;
 use App\Modules\Content\Support\Segments;
-use Illuminate\Support\Str;
+use App\Support\Bangla;
 
 /**
  * Translates a draft from its source story and saves the result into the draft. It stops when the draft was changed
@@ -74,7 +74,7 @@ final readonly class TranslateArticle
         $this->save->handle($draft, [
             'locale' => $draft->locale,
             // The draft was never published: its address follows the translated headline.
-            'slug' => Str::slug($headline),
+            'slug' => Bangla::slug($headline),
             'headline' => $headline,
             'subheadline' => $text('sh', $source->subheadline),
             'standfirst' => $text('sf', $source->standfirst),

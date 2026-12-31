@@ -6,6 +6,7 @@ namespace App\Modules\Listings\Http\Controllers\Admin;
 
 use App\Modules\Listings\Models\Listing;
 use App\Modules\Listings\Models\ListingCategory;
+use App\Support\Bangla;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -64,7 +65,7 @@ final class CategoryController
         ], [], ['name.'.$first => mb_strtolower((string) __('listings.admin.category_name'))]);
         $type = $request->string('type')->value();
         $names = array_filter(array_map(static fn (mixed $n): string => is_string($n) ? trim($n) : '', array_intersect_key((array) $request->input('name', []), array_flip($locales))), static fn (string $n): bool => $n !== '');
-        $slug = Str::slug($request->filled('slug') ? $request->string('slug')->value() : (string) ($names[$first] ?? '')) ?: 'categorie';
+        $slug = Bangla::slug($request->filled('slug') ? $request->string('slug')->value() : (string) ($names[$first] ?? '')) ?: 'categorie';
 
         $taken = ListingCategory::query()->where('type', $type)->where('slug', $slug)->when($category instanceof ListingCategory, static fn (Builder $q): Builder => $q->whereKeyNot($category?->id))->exists();
 
