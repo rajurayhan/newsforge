@@ -9,6 +9,7 @@ use App\Modules\Content\Data\ArticleQuery;
 use App\Modules\Content\Data\ArticleSummary;
 use App\Modules\Distribution\Contracts\StructuredData;
 use App\Modules\Fronts\Support\FrontBuilder;
+use App\Modules\Fronts\Support\FrontShareImage;
 use App\Modules\Fronts\Support\HeadlineTests;
 use App\Modules\Media\Contracts\MediaLibrary;
 use App\Modules\Platform\Contracts\Newsroom;
@@ -73,6 +74,7 @@ final readonly class TermPage implements SlugHandler
             'description' => $term->seoDescription ?? $term->description ?? (string) __('fronts.term_description.'.$match->type, ['name' => $term->name, 'site' => $this->newsroom->identity()->name]),
             'canonical' => $page === 1 ? $canonical : $canonical.'?page='.$page,
             'alternates' => $page === 1 ? $this->slugs->urls($match->type, $term->id) : [],
+            'image' => FrontShareImage::url($front),
             'heading' => $term->name,
             'follow' => ['type' => $match->type, 'id' => $term->id, 'name' => $term->name],
             'intro' => $page === 1 ? $term->description : null,

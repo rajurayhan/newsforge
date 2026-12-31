@@ -36,4 +36,16 @@ final readonly class MediaData
     {
         return isset($this->fallbacks[$ratio]);
     }
+
+    /** The public URL used when a page is shared: the wide crop, then the card, then any other. */
+    public function shareUrl(): ?string
+    {
+        if ($this->isPrivate) {
+            return null;
+        }
+
+        $url = $this->fallbacks['wide'] ?? $this->fallbacks['card'] ?? (array_first($this->fallbacks) ?? null);
+
+        return is_string($url) && $url !== '' ? $url : null;
+    }
 }

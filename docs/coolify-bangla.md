@@ -40,7 +40,7 @@ The API only makes drafts. An editor publishes them.
 ## What the Bangla edition adds
 
 - `NEWSFORGE_LOCALES` chooses the languages a site can publish in.
-- Reader-facing text in `lang/bn`. Anything missing there, and the admin, is shown in English.
+- Reader-facing text in `lang/bn`, including the front-page labels (`আরও খবর`, `সর্বাধিক পঠিত`, `:name-এর সব খবর`). Anything missing there, and the admin, is shown in English.
 - Noto Sans and Noto Serif Bengali, self-hosted.
 - Readable addresses from Bangla headlines (`App\Support\Bangla`).
 - PostgreSQL search that finds a word's longer forms and both spellings of য়, ড় and ঢ়. It matches word beginnings; it is not a full stemmer.
