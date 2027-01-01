@@ -18,6 +18,8 @@ The header shows the logo 40 pixels high in place of the name. Upload PNG, JPEG 
 
 SVG files are not accepted from the admin: an SVG can carry scripts that would run on the site's own address. A replaced or removed logo is deleted from storage, and each new upload gets a new file name so no browser keeps showing the old one.
 
+The browser-tab favicon and the home-screen touch icons are the files in `public/` (`favicon.ico`, `favicon.svg`, the PNG sizes, `apple-touch-icon.png`). This newsroom screen does not upload a favicon.
+
 ## Time zone
 
 Publication times, schedules, the planning board and dates on the site use the newsroom's time zone, set in the install wizard. Times are stored with their zone, so a new time zone changes how they read, never when they happen: a story scheduled for 09:00 Bucharest time still publishes at that moment. An install from before 1.0 keeps `APP_TIMEZONE` from `.env` until the field is saved.

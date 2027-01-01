@@ -57,8 +57,8 @@
     <meta name="theme-color" content="#FAF9F7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
     @if ($theme === null)<script>document.documentElement.setAttribute('data-bs-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>@endif
-    <link rel="icon" href="{{ asset('newsforge/favicon.ico') }}" sizes="32x32">
-    <link rel="icon" href="{{ asset('newsforge/favicon.svg') }}" type="image/svg+xml">
+    @include('partials.site-icons')
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     {{-- The body serif is the main text on stories only; elsewhere a preload would compete with the lead image. --}}
     @if ($type === 'article')<link rel="preload" href="{{ Vite::asset('resources/fonts/source-serif-4/source-serif-4-var-roman.woff2') }}" as="font" type="font/woff2" crossorigin>@endif
     @vite(['resources/scss/public/public.scss', 'resources/js/public.js'])

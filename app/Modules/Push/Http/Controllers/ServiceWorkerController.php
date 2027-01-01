@@ -20,7 +20,7 @@ final readonly class ServiceWorkerController
                 event.waitUntil(self.registration.showNotification(title, {
                     body: typeof data.body === 'string' ? data.body : '',
                     tag: typeof data.tag === 'string' ? data.tag : undefined,
-                    icon: '/newsforge/icon-192.png',
+                    icon: '/android-chrome-192x192.png',
                     data: { url: typeof data.url === 'string' ? data.url : '/' },
                 }));
             });

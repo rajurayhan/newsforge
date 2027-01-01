@@ -17,9 +17,7 @@
     <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
     <title>{{ $title }} · Newsforge</title>
     @include('partials.admin.theme-script')
-    <link rel="icon" href="{{ asset('newsforge/favicon.ico') }}" sizes="32x32">
-    <link rel="icon" href="{{ asset('newsforge/favicon.svg') }}" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="{{ asset('newsforge/apple-touch-icon.png') }}">
+    @include('partials.site-icons')
     <link rel="manifest" href="{{ asset('newsforge/site.webmanifest') }}">
     @vite(['resources/scss/admin/admin.scss', 'resources/js/admin/admin.js'])
     @livewireStyles
