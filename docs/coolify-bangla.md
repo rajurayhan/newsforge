@@ -16,6 +16,7 @@ One container runs nginx, PHP-FPM, Horizon, Reverb and the scheduler; PostgreSQL
    | `REVERB_APP_KEY` | `openssl rand -hex 16` |
    | `REVERB_APP_SECRET` | `openssl rand -hex 32` |
    | `APP_NAME`, `MAIL_*` | the newsroom's name and mail server |
+   | `GOOGLE_ANALYTICS_ID` | the GA4 Measurement ID (`G-…`), or empty for none |
 
    Keep `APP_KEY` safe and never change it: stored credentials are encrypted with it.
 4. Deploy, then read the setup token in the app's log and open `https://your-domain/install`. Choose **bn** as the main language: it cannot be changed later.
@@ -47,3 +48,4 @@ The API makes drafts. A key with `articles:write` whose owner may publish can th
 - Readable addresses from Bangla headlines (`App\Support\Bangla`).
 - PostgreSQL search that finds a word's longer forms and both spellings of য়, ড় and ঢ়. It matches word beginnings; it is not a full stemmer.
 - Bangla digits and month names in dates, and Bangla digits for counts, prices, calendar days and the Most read ranks.
+- Optional Google Analytics 4: set `GOOGLE_ANALYTICS_ID` to the Measurement ID (`G-…`). Empty means the public site loads no `gtag.js`. When it is set, the tag loads on every public page, and never on `/admin`, sign-in or the tip page.

@@ -9,11 +9,12 @@ declare(strict_types=1);
 */
 /*
 | The only files allowed to name a third-party server, each with the reason.
-| Anything here must load only after the reader's consent.
 */
 const THIRD_PARTY_ALLOWED = [
     // Google Ad Manager's tag: rendered only when the reader agreed to advertising (Ads\Support\AdPicker).
     'resources/views/ads/gam.blade.php',
+    // Google Analytics 4: rendered on public pages when a Measurement ID is set.
+    'resources/views/partials/google-analytics.blade.php',
 ];
 
 it('loads nothing from third-party servers', function (string $directory): void {

@@ -101,6 +101,10 @@ return [
     // Where security reports go (/.well-known/security.txt); empty: the newsroom's email.
     'security_contact' => env('SECURITY_CONTACT'),
 
+    // Google Analytics 4 Measurement ID (G-…). Empty: the public site loads no gtag.js.
+    // When set, the tag is rendered on public pages, never on the tip page.
+    'google_analytics_id' => env('GOOGLE_ANALYTICS_ID'),
+
     'seo' => [
         // AI crawlers by group (PLAN › SEO & AI discoverability). Kept here so the
         // list can change without a release; the install wizard and Settings decide
