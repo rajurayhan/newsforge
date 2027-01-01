@@ -45,7 +45,7 @@ it('offers alerts in the footer only with a Push service on, and makes the keys 
     $this->get($page);
     expect(resolve(PushSettings::class)->refresh()->vapid_public)->toBe($key);
 
-    $this->get('/push/worker')->assertOk()->assertHeaderMissing('Service-Worker-Allowed')->assertSee('showNotification', false);
+    $this->get('/push/worker')->assertOk()->assertHeaderMissing('Service-Worker-Allowed')->assertSee('showNotification', false)->assertSee('/android-chrome-192x192.png', false);
 });
 
 it('keeps only subscriptions at real push services, and lets a browser stop', function (): void {

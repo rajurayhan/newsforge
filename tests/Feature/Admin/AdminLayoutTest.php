@@ -15,14 +15,16 @@ it('renders the component kit in the admin layout', function (): void {
         ->assertSee('id="nf-confirm"', false);
 });
 
-it('links the Newsforge icons from /newsforge, never the site root', function (): void {
+it('links the Gopalganj24 icons and the admin web manifest', function (): void {
     $this->get(route('admin.kit'))
-        ->assertSee(asset('newsforge/favicon.svg'), false)
-        ->assertSee(asset('newsforge/favicon.ico'), false)
-        ->assertSee(asset('newsforge/site.webmanifest'), false)
-        ->assertDontSee('href="'.asset('favicon.ico').'"', false);
+        ->assertSee(asset('favicon.svg'), false)
+        ->assertSee(asset('favicon.ico'), false)
+        ->assertSee(asset('favicon-32x32.png'), false)
+        ->assertSee(asset('favicon-16x16.png'), false)
+        ->assertSee(asset('apple-touch-icon.png'), false)
+        ->assertSee(asset('newsforge/site.webmanifest'), false);
 
-    expect(public_path('newsforge/favicon.svg'))->toBeFile()
+    expect(public_path('favicon.svg'))->toBeFile()
         ->and(public_path('newsforge/site.webmanifest'))->toBeFile()
         ->and((string) file_get_contents(public_path('newsforge/newsforge-symbol.svg')))->not->toContain('c2pa');
 });
