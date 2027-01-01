@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 use App\Modules\Content\Models\Article;
 use App\Modules\Media\Actions\UploadMedia;
+use App\Modules\Media\Contracts\MediaLibrary;
 use App\Modules\Platform\Contracts\Editions;
+use App\Modules\Platform\Settings\NewsroomSettings;
 use App\Modules\Taxonomy\Actions\SaveCategory;
 use App\Modules\Taxonomy\Models\Category;
 use Illuminate\Http\UploadedFile;
@@ -121,6 +123,44 @@ it('keeps Most read ranks in Western digits on the Romanian homepage', function 
         ->assertSee('<span class="nf-ranked__n" aria-hidden="true">1</span>', false)
         ->assertSee('<span class="nf-ranked__n" aria-hidden="true">2</span>', false)
         ->assertDontSee('<span class="nf-ranked__n" aria-hidden="true">১</span>', false);
+});
+
+it('shares the Bangla homepage with the site card, title and portal description', function (): void {
+    enableBanglaEditions();
+    resolve(NewsroomSettings::class)->fill([
+        'name' => 'গোপালগঞ্জ২৪.কম',
+        'tagline' => ['bn' => 'সত্যের পথে, গোপালগঞ্জের কণ্ঠ', 'en' => 'On the path of truth, the voice of Gopalganj'],
+    ])->save();
+
+    $photo = resolve(UploadMedia::class)->handle(banglaPhoto());
+    $article = publishedArticle([
+        'locale' => 'bn',
+        'headline' => 'গোপালগঞ্জের খবর',
+        'slug' => 'gopalganj-khobor',
+        'lead_media_id' => $photo->id,
+    ]);
+    $share = resolve(MediaLibrary::class)->find($photo->id)?->shareUrl();
+    $card = asset('images/og-default.png');
+    $description = 'গোপালগঞ্জ জেলার সর্বশেষ সংবাদ, জাতীয় খবর, কৃষি ও অর্থনীতি, শিক্ষা ও সমাজ, খেলাধুলা এবং মতামত পড়তে ভিজিট করুন গোপালগঞ্জ২৪.কম।';
+
+    expect($share)->toBeString()->not->toBeEmpty();
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('<title>গোপালগঞ্জ২৪.কম | সত্যের পথে, গোপালগঞ্জের কণ্ঠ</title>', false)
+        ->assertSee('<meta property="og:title" content="গোপালগঞ্জ২৪.কম | সত্যের পথে, গোপালগঞ্জের কণ্ঠ">', false)
+        ->assertSee('<meta name="description" content="'.$description.'">', false)
+        ->assertSee('<meta property="og:description" content="'.$description.'">', false)
+        ->assertSee('<meta property="og:image" content="'.$card.'">', false)
+        ->assertDontSee('<meta property="og:image" content="'.$share.'">', false)
+        ->assertSee('<meta property="og:image:width" content="1200">', false)
+        ->assertSee('<meta property="og:image:height" content="630">', false)
+        ->assertSee('<meta name="twitter:card" content="summary_large_image">', false);
+
+    $this->get('/'.$article->slug)
+        ->assertOk()
+        ->assertSee('<meta property="og:image" content="'.$share.'">', false)
+        ->assertDontSee('<meta property="og:image" content="'.$card.'">', false);
 });
 
 it('keeps Most read ranks in Western digits on the English homepage', function (): void {

@@ -49,12 +49,15 @@ final readonly class HomePage implements SlugHandler
             $homes[$edition] = url($this->editions->prefix($edition) ?: '/');
         }
 
+        $tagline = is_string($identity->tagline) ? trim($identity->tagline) : '';
+        $portal = trim((string) __('fronts.home_description'));
+
         return response()->view('public.front', [
-            'title' => $identity->name,
-            'description' => $identity->tagline,
+            'title' => $tagline !== '' ? $identity->name.' | '.$tagline : $identity->name,
+            'description' => $portal !== '' && $portal !== 'fronts.home_description' ? $portal : ($tagline !== '' ? $tagline : null),
             'canonical' => $homes[$locale] ?? url('/'),
             'alternates' => $homes,
-            'image' => FrontShareImage::url($front),
+            'image' => FrontShareImage::defaultUrl(),
             'heading' => null,
             'intro' => null,
             'sections' => $this->headlines->apply($front['sections'], $request),

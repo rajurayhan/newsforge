@@ -5,7 +5,7 @@
 ## Name and tagline
 
 - **Name**: as readers know the newsroom. It ends every page title, heads the feeds and signs every e-mail.
-- **Tagline**: one line under the name, shown in the footer, the RSS feeds, `llms.txt` and the site description search engines read. Each language edition has its own field; an edition left empty uses the main edition's tagline.
+- **Tagline**: one line under the name, shown in the footer, the RSS feeds and `llms.txt`. The front page title is the name, a vertical bar and this tagline. Each language edition has its own field; an edition left empty uses the main edition's tagline.
 - **Published with Newsforge**: a small credit in the footer, linked to newsforge.eu. Switch it off whenever you like.
 
 ## Publisher

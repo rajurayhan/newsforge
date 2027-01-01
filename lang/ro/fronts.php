@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 return [
     'menu' => 'Prima pagină',
+    'home_description' => 'Citește ultimele știri: actualitate, agricultură și economie, educație și societate, sport și opinie.',
     'holding' => [
         'title' => 'Site-ul se pregătește',
         'text' => 'Redacția își construiește site-ul. Primele articole apar aici în curând',
