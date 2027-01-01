@@ -10,6 +10,7 @@ Until a reader chooses, a small banner sits at the bottom of every page, without
 - **External content**: videos, posts and maps placed in stories. Without consent they show a placeholder and load on a click; with consent they load at once.
 - **Advertising**, only when you run ads: no ad of any kind loads without it.
 - **Anonymous measurement**, once visit counting is switched on.
+- **Google Analytics**, only when `GOOGLE_ANALYTICS_ID` is set: Google's tag loads after the reader agrees, and never on the tip page.
 
 **Refuse all** and **Accept all** have the same size and weight; **Save my choice** keeps the boxes the reader ticked. Every page's footer links to **Cookie settings** (`/cookie-uri`, `/cookies` in English and Bangla), where readers change their choice and read what each category means.
 

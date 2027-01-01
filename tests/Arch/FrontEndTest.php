@@ -14,6 +14,8 @@ declare(strict_types=1);
 const THIRD_PARTY_ALLOWED = [
     // Google Ad Manager's tag: rendered only when the reader agreed to advertising (Ads\Support\AdPicker).
     'resources/views/ads/gam.blade.php',
+    // Google Analytics 4: rendered only when a Measurement ID is set and the reader agreed to tracking.
+    'resources/views/partials/google-analytics.blade.php',
 ];
 
 it('loads nothing from third-party servers', function (string $directory): void {

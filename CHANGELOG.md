@@ -4,6 +4,10 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+### Added
+
+- Optional Google Analytics 4 on the public site: set `GOOGLE_ANALYTICS_ID` to a Measurement ID (`G-…`). The tag loads only after the reader agrees to tracking, and never on the admin, sign-in or tip pages.
+
 ### Changed
 
 - The Bangla edition shows reader-facing pages in Bangla, including corrections, events, classifieds, jobs, tips, questions, photo submissions and cookie settings, with Bangla digits on counts, prices and form errors. The English edition keeps its own cookie and question pages.

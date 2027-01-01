@@ -29,5 +29,6 @@ return [
         'external' => ['label' => 'Conținut extern (video, postări, hărți)', 'help' => 'YouTube, X, hărți și alte servicii din articole se încarcă direct, fără să mai apeși. Aceste servicii pot seta propriile cookie-uri.'],
         'ads' => ['label' => 'Reclame', 'help' => 'Afișăm reclame în spațiile marcate „Publicitate”. Reclamele de la un server de reclame (de exemplu Google Ad Manager) pot seta cookie-uri și pot fi personalizate.'],
         'measure' => ['label' => 'Măsurare anonimă', 'help' => 'Numărăm vizitele pe serverul nostru, fără să te identificăm, ca să știm ce se citește.'],
+        'tracking' => ['label' => 'Google Analytics', 'help' => 'Google Analytics numără vizitele pentru redacție. Google poate seta cookie-uri și poate primi paginile pe care le deschizi.'],
     ],
 ];

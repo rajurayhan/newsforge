@@ -29,5 +29,6 @@ return [
         'external' => ['label' => 'External content (videos, posts, maps)', 'help' => 'YouTube, X, maps and other services in stories load straight away, without a click. These services may set their own cookies.'],
         'ads' => ['label' => 'Advertising', 'help' => 'We show ads in the spaces marked “Advertisement”. Ads from an ad server (for example Google Ad Manager) may set cookies and may be personalised.'],
         'measure' => ['label' => 'Anonymous measurement', 'help' => 'We count visits on our own server, without identifying you, to know what is read.'],
+        'tracking' => ['label' => 'Google Analytics', 'help' => 'Google Analytics counts visits for the newsroom. Google may set cookies and receive the pages you open.'],
     ],
 ];
