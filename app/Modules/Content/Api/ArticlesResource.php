@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Content\Api;
 
 use App\Enums\Permission;
+use App\Modules\Api\Contracts\ApiPublishable;
 use App\Modules\Api\Contracts\ApiResource;
 use App\Modules\Api\Data\ApiCaller;
 use App\Modules\Api\Data\ApiPage;
@@ -12,10 +13,12 @@ use App\Modules\Api\Data\ApiQuery;
 use App\Modules\Api\Data\ApiRefusal;
 use App\Modules\Api\Data\Field;
 use App\Modules\Api\Data\ResourceSpec;
+use App\Modules\Content\Actions\PublishArticle;
 use App\Modules\Content\Actions\SaveArticle;
 use App\Modules\Content\Body\HtmlImport;
 use App\Modules\Content\Body\Renderer;
 use App\Modules\Content\Contracts\EditLock;
+use App\Modules\Content\Contracts\PublishGate;
 use App\Modules\Content\Data\ArticleStatus;
 use App\Modules\Content\Data\Genre;
 use App\Modules\Content\Models\Article;
@@ -27,20 +30,22 @@ use App\Modules\Membership\Data\ArticleAccess;
 use App\Modules\Platform\Contracts\Editions;
 use App\Modules\Taxonomy\Contracts\SlugRegistry;
 use App\Modules\Taxonomy\Contracts\Terms;
+use App\Modules\Taxonomy\Data\SlugTaken;
 use App\Modules\Taxonomy\Data\TermData;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Stories. Reads give live stories only (published, their time come), their
  * text through the access policy: a members-only story gives its teaser
  * unless the key has articles:full_text. Writes make and change drafts, as
  * the key's creator, with the newsroom's rules: a published story changes in
- * the newsroom (as a correction or an update), never through the API, and
- * publishing goes through the desk's workflow.
+ * the newsroom (as a correction or an update), never through the API.
+ * Publishing uses the same action as the editor, after the desk's workflow.
  */
-final readonly class ArticlesResource implements ApiResource
+final readonly class ArticlesResource implements ApiPublishable, ApiResource
 {
     public function __construct(
         private Renderer $renderer,
@@ -50,7 +55,9 @@ final readonly class ArticlesResource implements ApiResource
         private Editions $editions,
         private ApiImage $images,
         private SaveArticle $save,
+        private PublishArticle $publishArticle,
         private EditLock $locks,
+        private PublishGate $gate,
     ) {}
 
     public function spec(): ResourceSpec
@@ -101,7 +108,7 @@ final readonly class ArticlesResource implements ApiResource
                 Field::make('published_since', 'datetime'),
                 Field::make('updated_since', 'datetime'),
             ],
-            operations: ['list', 'show', 'create', 'update'],
+            operations: ['list', 'show', 'create', 'update', 'publish'],
             sorts: ['-published_at', 'published_at', '-updated_at', 'updated_at'],
             scopes: ['full_text'],
             order: 10,
@@ -209,6 +216,46 @@ final readonly class ArticlesResource implements ApiResource
         ];
 
         $this->save->handle($article, [...$current, ...$this->fields($data)], $caller->user->id);
+
+        return $this->record($article->refresh()->load(['authors', 'updates']), $caller, true);
+    }
+
+    public function publish(string $id, array $data, ApiCaller $caller): ?array
+    {
+        $article = Article::query()->with(['authors', 'updates'])->find((int) $id);
+
+        if (! $article instanceof Article) {
+            return null;
+        }
+
+        if (! ArticleRules::canPublish($caller->user, $article)) {
+            throw ApiRefusal::forbidden();
+        }
+
+        // Already live: the same answer as a first publish, without claiming the address again.
+        if ($article->isPublished()) {
+            return $this->record($article, $caller, true);
+        }
+
+        $holder = $this->locks->holder($article->id);
+
+        if ($holder !== null && $holder['id'] !== $caller->user->id) {
+            throw new ApiRefusal('locked');
+        }
+
+        $this->assertPublishable($article);
+
+        $refusal = $this->gate->refusal($caller->user, $article->id);
+
+        if ($refusal !== null) {
+            throw new ApiRefusal('not_ready');
+        }
+
+        try {
+            $article = $this->publishArticle->handle($article, null, $caller->user->id);
+        } catch (SlugTaken $taken) {
+            throw ValidationException::withMessages(['slug' => __('content.articles.slug_taken', ['path' => '/'.$taken->path])]);
+        }
 
         return $this->record($article->refresh()->load(['authors', 'updates']), $caller, true);
     }
@@ -344,5 +391,31 @@ final readonly class ArticlesResource implements ApiResource
             'modified_at' => $moment($article->content_updated_at),
             'updated_at' => $moment($article->updated_at),
         ];
+    }
+
+    /** Headline and genre are required to save in the newsroom; a sponsored story also needs its sponsor. */
+    private function assertPublishable(Article $article): void
+    {
+        $errors = [];
+
+        if (trim($article->headline) === '') {
+            $errors['headline'] = [__('validation.required', ['attribute' => 'headline'])];
+        }
+
+        if ($article->genre === Genre::Sponsored) {
+            $sponsor = $article->genre_data['sponsor_name'] ?? null;
+
+            if (! is_string($sponsor) || trim($sponsor) === '') {
+                $errors['sponsor_name'] = [__('validation.required', ['attribute' => 'sponsor_name'])];
+            }
+        }
+
+        if ($article->slug !== '' && ! $this->slugs->isAvailable($article->locale, $article->slug, Article::TYPE, $article->id)) {
+            $errors['slug'] = [__('content.articles.slug_taken', ['path' => '/'.$article->slug])];
+        }
+
+        if ($errors !== []) {
+            throw ValidationException::withMessages($errors);
+        }
     }
 }

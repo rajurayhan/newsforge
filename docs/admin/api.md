@@ -25,17 +25,18 @@ curl -H "Authorization: Bearer 12|nfk_…" https://your-site/api/v1/articles?cat
 
 | Resource | Read | Write |
 |---|---|---|
-| `articles` | live stories, filtered by edition, section (with its subsections), tag, topic, author, genre, published or updated since | creates and changes **drafts** |
+| `articles` | live stories, filtered by edition, section (with its subsections), tag, topic, author, genre, published or updated since | creates and changes **drafts**; `POST /articles/{id}/publish` publishes a draft |
 | `categories`, `tags`, `topics`, `authors`, `pages` | as the site shows them | — |
 | `listings` | live events, classifieds and jobs (never the poster's e-mail or phone) | — |
 | `media` | one public image | uploads an image (`multipart/form-data`) |
 
 - **Reading** shows only what is public on the site: no drafts, no scheduled or embargoed stories, no private images.
 - **Writing** only ever makes or changes a draft, as the key's owner: the story then goes through the newsroom's workflow like any other. A published story is changed in the newsroom, never through the API (`409 not_a_draft`); a draft someone is editing answers `409 locked`. Story text is sent as HTML (`body_html`) and kept only as far as it maps to the editor's blocks; scripts and styles are dropped. A key whose owner may not write stories gets `403 not_permitted` even with the *write* right.
+- **Publishing** is `POST /api/v1/articles/{id}/publish` with a key that has `articles:write`. It runs the same publish action as **Publică acum** in the editor: the address is claimed, embargoed images are released, `published_at` is set and `article.published` goes out. The key's owner must be allowed to publish that story, and a desk that enforces sign-off still holds it back (`409 not_ready`). The body is empty. A story already published answers `200` with the same record and does not publish it again. A missing headline (or a sponsored story without a sponsor) answers `422`.
 - Lists come in pages (`page`, `per_page` up to 100, `sort`), with `meta` (total, last page) and `links` (next, previous). An unknown parameter or field is an error (`422`), not ignored.
 - Each key may make 600 calls a minute, and each address 300 (`NEWSFORGE_API_PER_MINUTE`, `NEWSFORGE_API_PER_MINUTE_PER_IP`); above that the answer is `429` with `Retry-After`.
 
-Errors are JSON: `{"error": "insufficient_scope", "message": "…"}`, with `invalid_key` or `key_expired` (401), `key_owner_inactive`, `insufficient_scope` or `not_permitted` (403), `not_found` (404) and `not_allowed` (405).
+Errors are JSON: `{"error": "insufficient_scope", "message": "…"}`, with `invalid_key` or `key_expired` (401), `key_owner_inactive`, `insufficient_scope` or `not_permitted` (403), `not_found` (404), `not_allowed` (405) and `not_a_draft`, `locked` or `not_ready` (409).
 
 ### The reference
 

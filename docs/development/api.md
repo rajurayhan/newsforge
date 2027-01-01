@@ -18,7 +18,7 @@ public function spec(): ResourceSpec
             Field::make('options', 'strings')->writable(required: true),
         ],
         filters: [Field::make('locale', 'enum')->enum(['ro', 'en'])],
-        operations: ['list', 'show', 'create'],         // default: list and show
+        operations: ['list', 'show', 'create'],         // default: list and show; articles also lists publish
         sorts: ['-id', 'id'],                           // the first is the default
         scopes: ['results'],                            // extra scopes: polls:results
         order: 70,                                      // place in the reference and the key form
@@ -41,7 +41,7 @@ The routes, scopes on the key form, OpenAPI paths and schemas, and Postman reque
 
 ## Who may do what
 
-- The Api module checks the key (valid, not expired, its owner still holds `api.manage`) and the scope (`polls:read` for `GET`, `polls:write` for `POST`/`PATCH`, `405` for an operation the spec does not list).
+- The Api module checks the key (valid, not expired, its owner still holds `api.manage`) and the scope (`polls:read` for `GET`, `polls:write` for `POST`/`PATCH` and for `POST …/publish`, `405` for an operation the spec does not list). A resource that lists `publish` implements `ApiPublishable`.
 - The resource checks the **person**: `$caller->permits(Permission::PollsManage->value)` and the record's own rules, at call time, since a key is never more than its owner. Refuse with `throw ApiRefusal::forbidden()` (`403 not_permitted`) or `new ApiRefusal('code', 409)`, with the code's message in `api.errors.{code}`.
 - Reads show what is public on the site and nothing more. Article text goes through `AccessPolicy::forApi()`; private media, contact details, drafts and embargoed records stay out.
 - Writes go through the module's own Actions, like a controller.

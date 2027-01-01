@@ -37,7 +37,7 @@ final readonly class Reference
             $item = $collection.'/{id}';
 
             foreach ($spec->operations as $operation) {
-                $scope = $spec->key.':'.(in_array($operation, ['create', 'update'], true) ? 'write' : 'read');
+                $scope = $spec->key.':'.(in_array($operation, ['create', 'update', 'publish'], true) ? 'write' : 'read');
                 $base = [
                     'tags' => [$tag],
                     'operationId' => $operation.$name,
@@ -60,6 +60,8 @@ final readonly class Reference
                         'responses' => ['201' => $this->json(['type' => 'object', 'properties' => ['data' => $one]], __('api.docs.responses.created')), ...$this->errors(['401', '403', '409', '422', '429'])]],
                     'update' => $paths[$item]['patch'] = [...$base, 'parameters' => [$this->idParameter()], 'requestBody' => $this->body($spec, false),
                         'responses' => ['200' => $this->json(['type' => 'object', 'properties' => ['data' => $one]], __('api.docs.responses.updated')), ...$this->errors(['401', '403', '404', '409', '422', '429'])]],
+                    'publish' => $paths[$item.'/publish']['post'] = [...$base, 'parameters' => [$this->idParameter()],
+                        'responses' => ['200' => $this->json(['type' => 'object', 'properties' => ['data' => $one]], __('api.docs.responses.published')), ...$this->errors(['401', '403', '404', '409', '422', '429'])]],
                     default => null,
                 };
             }
@@ -131,6 +133,8 @@ final readonly class Reference
                     'list' => $this->request(__('api.docs.operations.list', ['what' => $tag]), 'GET', [$spec->path()], null, array_map(fn (Field $f): array => ['key' => $f->name, 'value' => '', 'disabled' => true, 'description' => $this->text($spec->text('filters.'.$f->name))], $spec->filters)),
                     'show' => $this->request(__('api.docs.operations.show', ['what' => $tag]), 'GET', [$spec->path(), ':id']),
                     'create' => $this->request(__('api.docs.operations.create', ['what' => $tag]), 'POST', [$spec->path()], $this->example($spec), [], $spec->uploads()),
+                    'update' => $this->request(__('api.docs.operations.update', ['what' => $tag]), 'PATCH', [$spec->path(), ':id'], $this->example($spec), [], $spec->uploads()),
+                    'publish' => $this->request(__('api.docs.operations.publish', ['what' => $tag]), 'POST', [$spec->path(), ':id', 'publish']),
                     default => $this->request(__('api.docs.operations.update', ['what' => $tag]), 'PATCH', [$spec->path(), ':id'], $this->example($spec), [], $spec->uploads()),
                 };
             }

@@ -9,6 +9,7 @@ use App\Modules\Api\Actions\CreateApiKey;
 use App\Modules\Api\Contracts\ApiResources;
 use App\Modules\Api\Data\Field;
 use App\Modules\Content\Actions\SaveArticle;
+use App\Modules\Content\Data\ArticlePublished;
 use App\Modules\Content\Data\ArticleStatus;
 use App\Modules\Content\Models\Article;
 use App\Modules\Content\Models\Page;
@@ -18,6 +19,7 @@ use App\Modules\Taxonomy\Actions\SaveCategory;
 use App\Modules\Taxonomy\Models\Category;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
 
 /** A key acting as $user (the owner by default), with these scopes. */
@@ -161,6 +163,90 @@ it('writes drafts as the key owner, and leaves published stories to the newsroom
     $this->postJson('/api/v1/articles', ['headline' => 'Nu'], bearer(apiKey(['articles:write'], $moderator)))->assertForbidden()->assertJson(['error' => 'not_permitted']);
 });
 
+it('publishes a draft through the same action as the editor', function (): void {
+    Event::fake([ArticlePublished::class]);
+    $editor = adminUser(SystemRole::DeskEditor, [Permission::ApiManage]);
+    $article = resolve(SaveArticle::class)->handle(new Article, [
+        'headline' => 'Podul de la Agigea se închide o lună',
+        'standfirst' => 'Lucrările încep luni.',
+        'body' => paragraphs('Traficul merge pe ocolitoare.'),
+        'slug' => 'podul-de-la-agigea-se-inchide',
+    ], $editor->id);
+    $key = apiKey(['articles:read', 'articles:write'], $editor);
+
+    $this->getJson('/api/v1/articles/'.$article->id, bearer($key))->assertNotFound();
+
+    $published = $this->postJson('/api/v1/articles/'.$article->id.'/publish', [], bearer($key))->assertOk()
+        ->assertJsonPath('data.id', $article->id)
+        ->assertJsonPath('data.status', 'published')
+        ->assertJsonPath('data.headline', 'Podul de la Agigea se închide o lună')
+        ->assertJsonPath('data.url', url('/podul-de-la-agigea-se-inchide'))
+        ->assertJsonPath('data.published_at', fn (mixed $at): bool => is_string($at) && $at !== '')
+        ->json('data');
+
+    expect($article->refresh()->status)->toBe(ArticleStatus::Published)
+        ->and($article->first_published_at)->not->toBeNull()
+        ->and($article->published_at)->not->toBeNull();
+    Event::assertDispatched(ArticlePublished::class);
+
+    $this->getJson('/api/v1/articles/'.$article->id, bearer($key))->assertOk()
+        ->assertJsonPath('data.status', 'published')
+        ->assertJsonPath('data.slug', 'podul-de-la-agigea-se-inchide');
+    $this->get('/podul-de-la-agigea-se-inchide', ['Accept' => 'text/html'])->assertOk()->assertSee('Podul de la Agigea se închide o lună');
+
+    expect(array_keys($published))->toEqualCanonicalizing(array_keys($this->getJson('/api/v1/articles/'.$article->id, bearer($key))->json('data')));
+});
+
+it('answers a second publish with the same live story and does not publish it again', function (): void {
+    $article = publishedArticle(['headline' => 'Deja publicat', 'slug' => 'deja-publicat']);
+    Event::fake([ArticlePublished::class]);
+    $key = apiKey(['articles:read', 'articles:write']);
+    $firstPublished = $this->getJson('/api/v1/articles/'.$article->id, bearer($key))->assertOk()->json('data.published_at');
+
+    $this->postJson('/api/v1/articles/'.$article->id.'/publish', [], bearer($key))->assertOk()
+        ->assertJsonPath('data.status', 'published')
+        ->assertJsonPath('data.published_at', $firstPublished)
+        ->assertJsonPath('data.headline', 'Deja publicat');
+
+    Event::assertNotDispatched(ArticlePublished::class);
+    $this->getJson('/api/v1/articles/'.$article->id, bearer($key))->assertOk()->assertJsonPath('data.published_at', $firstPublished);
+});
+
+it('refuses to publish a draft that is missing a required field', function (): void {
+    $article = resolve(SaveArticle::class)->handle(new Article, ['headline' => 'Fără titlu la publicare']);
+    $article->forceFill(['headline' => ''])->saveQuietly();
+    $key = apiKey(['articles:write']);
+
+    $this->postJson('/api/v1/articles/'.$article->id.'/publish', [], bearer($key))
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('headline');
+    expect($article->refresh()->status)->toBe(ArticleStatus::Draft);
+
+    $this->postJson('/api/v1/articles/'.$article->id.'/publish', ['status' => 'published'], bearer($key))
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('body');
+});
+
+it('refuses to publish without a key, without the write scope, or without the right to publish', function (): void {
+    $article = resolve(SaveArticle::class)->handle(new Article, ['headline' => 'Ciornă de publicat', 'body' => paragraphs('Text.')]);
+    $reporter = adminUser(SystemRole::Reporter, [Permission::ApiManage]);
+
+    $this->postJson('/api/v1/articles/'.$article->id.'/publish')->assertUnauthorized()->assertJson(['error' => 'invalid_key']);
+    $this->postJson('/api/v1/articles/'.$article->id.'/publish', [], bearer('1|nu-e-o-cheie'))->assertUnauthorized()->assertJson(['error' => 'invalid_key']);
+    $this->postJson('/api/v1/articles/'.$article->id.'/publish', [], bearer(apiKey(['articles:read'])))->assertForbidden()->assertJson(['error' => 'insufficient_scope']);
+    $this->postJson('/api/v1/articles/'.$article->id.'/publish', [], bearer(apiKey(['articles:write'], $reporter)))->assertForbidden()->assertJson(['error' => 'not_permitted']);
+    expect($article->refresh()->status)->toBe(ArticleStatus::Draft);
+});
+
+it('answers not found when publishing a story that is not there', function (): void {
+    $this->postJson('/api/v1/articles/999999/publish', [], bearer(apiKey(['articles:write'])))
+        ->assertNotFound()
+        ->assertJson(['error' => 'not_found']);
+    $this->postJson('/api/v1/tags/1/publish', [], bearer(apiKey(['tags:read', 'articles:write'])))
+        ->assertStatus(405)
+        ->assertJson(['error' => 'not_allowed']);
+});
+
 it('uploads images for stories and serves only public ones', function (): void {
     $key = apiKey(['media:read', 'media:write']);
 
@@ -206,6 +292,7 @@ it('describes itself: an OpenAPI document and a Postman collection generated fro
         ->and($openApi['paths']['/articles']['post']['requestBody']['content'])->toHaveKey('application/json')
         ->and($openApi['paths']['/media']['post']['requestBody']['content'])->toHaveKey('multipart/form-data')
         ->and($openApi['paths']['/articles/{id}'])->toHaveKeys(['get', 'patch'])
+        ->and($openApi['paths']['/articles/{id}/publish']['post']['security'])->toBe([['apiKey' => ['articles:write']]])
         ->and($openApi['paths']['/tags'])->not->toHaveKey('post')
         ->and(array_keys($openApi['webhooks']))->toContain('article.published', 'article.corrected', 'ping')
         ->and($openApi['components']['schemas']['Articles']['properties']['headline']['description'])->toBe('The headline.')

@@ -35,7 +35,7 @@ Content-Type: application/json
 {"headline": "…", "standfirst": "…", "body_html": "<p>…</p>", "locale": "bn", "slug": "short-english-address", "category_id": 1, "tags": ["…"]}
 ```
 
-The API only makes drafts. An editor publishes them.
+The API makes drafts. A key with `articles:write` whose owner may publish can then call `POST /api/v1/articles/{id}/publish` (empty body) to put the draft live, the same way as **Publish now** in the editor.
 
 ## What the Bangla edition adds
 

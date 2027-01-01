@@ -109,6 +109,7 @@ return [
         'not_allowed' => 'Resursa nu primește această operație.',
         'not_permitted' => 'Cel care a făcut cheia nu are voie să facă asta în redacție.',
         'not_a_draft' => 'Prin API se schimbă doar ciornele: un articol publicat sau programat se schimbă în redacție (ca o corectură sau o actualizare).',
+        'not_ready' => 'Articolul nu e gata de publicare: fluxul departamentului încă cere o aprobare.',
         'locked' => 'Cineva editează acum articolul în redacție.',
         'not_an_image' => 'Fișierul nu e o imagine pe care biblioteca o acceptă (JPEG, PNG, WebP, AVIF sau GIF, între 20 și 12.000 de pixeli pe latură, până la 40 MB).',
         'unknown_parameters' => 'Parametri necunoscuți: :names.',
@@ -135,6 +136,7 @@ return [
             'show' => 'Un element: :what',
             'create' => 'Adaugă: :what',
             'update' => 'Modifică: :what',
+            'publish' => 'Publică: :what',
         ],
         'params' => [
             'page' => 'Pagina, de la 1.',
@@ -146,6 +148,7 @@ return [
             'show' => 'Înregistrarea.',
             'created' => 'Înregistrarea nouă.',
             'updated' => 'Înregistrarea, modificată.',
+            'published' => 'Articolul, publicat. Deja publicat: aceeași înregistrare, neschimbată.',
             '401' => 'Lipsește cheia sau nu e validă.',
             '403' => 'Cheii îi lipsește dreptul sau celui care a făcut-o permisiunea.',
             '404' => 'Nu există o asemenea înregistrare.',
@@ -167,7 +170,7 @@ return [
     'resources' => [
         'articles' => [
             'title' => 'Articole',
-            'description' => 'Articole publicate (le-a venit ora). Articolele pentru membri dau doar începutul în body_html, dacă cheia nu are articles:full_text. Scrierea face și modifică ciorne; publicarea trece prin fluxul redacției.',
+            'description' => 'Articole publicate (le-a venit ora). Articolele pentru membri dau doar începutul în body_html, dacă cheia nu are articles:full_text. Scrierea face și modifică ciorne. POST /articles/{id}/publish publică o ciornă cu aceeași acțiune ca editorul, după fluxul departamentului; cheia are nevoie de articles:write, iar cel care a făcut-o, de dreptul de a publica.',
             'fields' => [
                 'id' => 'Identificatorul articolului.',
                 'locale' => 'Ediția (limba). La creare: ediția implicită, dacă lipsește.',

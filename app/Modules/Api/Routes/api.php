@@ -22,5 +22,6 @@ Route::prefix('api/v1')->name('api.v1.')->middleware(['api', 'throttle:api-ip'])
         Route::post('{path}', [ResourceController::class, 'store'])->where('path', $path)->name('store');
         Route::get('{path}/{id}', [ResourceController::class, 'show'])->where(['path' => $path, 'id' => '[0-9]+'])->name('show');
         Route::patch('{path}/{id}', [ResourceController::class, 'update'])->where(['path' => $path, 'id' => '[0-9]+'])->name('update');
+        Route::post('{path}/{id}/publish', [ResourceController::class, 'publish'])->where(['path' => $path, 'id' => '[0-9]+'])->name('publish');
     });
 });
