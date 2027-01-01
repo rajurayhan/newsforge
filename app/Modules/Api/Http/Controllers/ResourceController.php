@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Api\Http\Controllers;
 
+use App\Modules\Api\Contracts\ApiPublishable;
 use App\Modules\Api\Contracts\ApiResource;
 use App\Modules\Api\Contracts\ApiResources;
 use App\Modules\Api\Data\ApiCaller;
@@ -20,10 +21,11 @@ use Illuminate\Validation\ValidationException;
 /**
  * Every resource of the API, one way:
  *
- *   GET   /api/v1/{path}        list (page, per_page ≤ 100, sort, the resource's filters)
- *   GET   /api/v1/{path}/{id}   one record
- *   POST  /api/v1/{path}        create
- *   PATCH /api/v1/{path}/{id}   update (only the fields sent)
+ *   GET   /api/v1/{path}                 list (page, per_page ≤ 100, sort, the resource's filters)
+ *   GET   /api/v1/{path}/{id}            one record
+ *   POST  /api/v1/{path}                 create
+ *   PATCH /api/v1/{path}/{id}            update (only the fields sent)
+ *   POST  /api/v1/{path}/{id}/publish    publish (when the spec lists it)
  *
  * Reads need "{key}:read", writes "{key}:write"; the resource does a write as
  * the key's creator and checks their permission for it.
@@ -102,6 +104,23 @@ final readonly class ResourceController
         return $record === null ? AuthenticateApiKey::deny(404, 'not_found') : new JsonResponse(['data' => $record]);
     }
 
+    public function publish(Request $request, string $path, string $id): JsonResponse
+    {
+        [$resource, , $caller] = $this->resolve($request, $path, 'write', 'publish');
+
+        if (! $resource instanceof ApiPublishable) {
+            return AuthenticateApiKey::deny(405, 'not_allowed');
+        }
+
+        try {
+            $record = $resource->publish($id, $this->publishBody($request), $caller);
+        } catch (ApiRefusal $refusal) {
+            return AuthenticateApiKey::deny($refusal->status, $refusal->error);
+        }
+
+        return $record === null ? AuthenticateApiKey::deny(404, 'not_found') : new JsonResponse(['data' => $record]);
+    }
+
     /**
      * The resource (offering the operation) and the caller, with the scope checked.
      *
@@ -159,5 +178,22 @@ final readonly class ResourceController
         }
 
         return $valid;
+    }
+
+    /**
+     * Publish takes no article fields: the story is published as it stands.
+     * An empty body is fine; unknown fields are refused.
+     *
+     * @return array<string, mixed>
+     */
+    private function publishBody(Request $request): array
+    {
+        $input = [...$request->request->all(), ...$request->json()->all(), ...$request->allFiles()];
+
+        if ($input !== []) {
+            throw ValidationException::withMessages(['body' => __('api.errors.unknown_fields', ['names' => implode(', ', array_keys($input))])]);
+        }
+
+        return [];
     }
 }

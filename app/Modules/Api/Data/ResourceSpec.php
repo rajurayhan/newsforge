@@ -9,13 +9,13 @@ use Illuminate\Support\Str;
 /**
  * What an API resource is: its key (snake_case: the scope name and the lang
  * key api.resources.{key}), its fields and list filters, the operations it
- * offers (list, show, create, update) and the sort orders its lists accept,
+ * offers (list, show, create, update, publish) and the sort orders its lists accept,
  * the first being the default. Extra scopes are its own, beyond read and
  * write (articles: full_text).
  */
 final readonly class ResourceSpec
 {
-    public const array OPERATIONS = ['list', 'show', 'create', 'update'];
+    public const array OPERATIONS = ['list', 'show', 'create', 'update', 'publish'];
 
     /**
      * @param  list<Field>  $fields
@@ -43,7 +43,7 @@ final readonly class ResourceSpec
 
     public function writes(): bool
     {
-        return array_intersect($this->operations, ['create', 'update']) !== [];
+        return array_intersect($this->operations, ['create', 'update', 'publish']) !== [];
     }
 
     /** @return array<string, Field> */

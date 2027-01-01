@@ -109,6 +109,7 @@ return [
         'not_allowed' => 'This resource does not take this operation.',
         'not_permitted' => 'The key\'s owner may not do this in the newsroom.',
         'not_a_draft' => 'Only drafts change through the API: a published or scheduled story changes in the newsroom (as a correction or an update).',
+        'not_ready' => 'This story is not ready to publish: the desk\'s workflow still asks for a sign-off.',
         'locked' => 'Someone is editing this story in the newsroom right now.',
         'not_an_image' => 'The file is not an image the library takes (JPEG, PNG, WebP, AVIF or GIF, 20 to 12,000 pixels a side, up to 40 MB).',
         'unknown_parameters' => 'Unknown parameters: :names.',
@@ -135,6 +136,7 @@ return [
             'show' => 'One of :what',
             'create' => 'Add to :what',
             'update' => 'Change one of :what',
+            'publish' => 'Publish one of :what',
         ],
         'params' => [
             'page' => 'The page, from 1.',
@@ -146,6 +148,7 @@ return [
             'show' => 'The record.',
             'created' => 'The new record.',
             'updated' => 'The record, changed.',
+            'published' => 'The story, published. Already published: the same record, unchanged.',
             '401' => 'No key, or not a valid one.',
             '403' => 'The key lacks the scope, or its owner the permission.',
             '404' => 'No such record.',
@@ -167,7 +170,7 @@ return [
     'resources' => [
         'articles' => [
             'title' => 'Stories',
-            'description' => 'Live stories (published, their time come). Members-only stories give their teaser in body_html unless the key has articles:full_text. Writes make and change drafts; publishing goes through the newsroom\'s workflow.',
+            'description' => 'Live stories (published, their time come). Members-only stories give their teaser in body_html unless the key has articles:full_text. Writes make and change drafts. POST /articles/{id}/publish puts a draft live through the same action as the editor, after the desk\'s workflow; a key needs articles:write and its owner the right to publish.',
             'fields' => [
                 'id' => 'The story\'s id.',
                 'locale' => 'Its edition (language). On create: the default edition when left out.',
