@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 return [
     'menu' => 'Front page',
+    'home_description' => 'Read the latest news from Gopalganj district and Bangladesh — national news, agriculture & economy, education & society, sports, and opinion.',
     'holding' => [
         'title' => 'The site is on its way',
         'text' => 'The newsroom is building its site. The first stories appear here soon',

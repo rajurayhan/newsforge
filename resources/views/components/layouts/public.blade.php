@@ -19,12 +19,14 @@
     $c = $site ?? [];
     $newsroom = $c['newsroom'] ?? null;
     $locale = $c['locale'] ?? app()->getLocale();
-    $fullTitle = $newsroom && $title !== $newsroom->name ? $title.' · '.$newsroom->name : $title;
+    $homepageTitle = $newsroom && is_string($title) && str_starts_with($title, $newsroom->name.' | ');
+    $fullTitle = $newsroom && $title !== $newsroom->name && ! $homepageTitle ? $title.' · '.$newsroom->name : $title;
     /** @var \App\Modules\Audience\Data\ReaderView|null $reader */
     $reader = $c['reader'] ?? null;
     $theme = $reader !== null && $reader->theme !== 'auto' ? $reader->theme : null;
     // Pages without their own picture (the front page, a section, a standing page) still need a share card.
-    $shareImage = is_string($image) && $image !== '' ? $image : ($newsroom?->logoUrl);
+    $shareImage = \App\Modules\Fronts\Support\FrontShareImage::fallback(is_string($image) ? $image : null);
+    $defaultShare = \App\Modules\Fronts\Support\FrontShareImage::isDefault($shareImage);
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $locale }}" data-bs-theme="{{ $theme ?? 'light' }}" data-consent="{{ implode(' ', $c['consent'] ?? []) }}">
@@ -48,7 +50,10 @@
     @if ($canonical)<meta property="og:url" content="{{ $canonical }}">@endif
     @if ($newsroom)<meta property="og:site_name" content="{{ $newsroom->name }}">@endif
     <meta property="og:locale" content="{{ ['ro' => 'ro_RO', 'bn' => 'bn_BD'][$locale] ?? 'en_GB' }}">
-    @if ($shareImage)<meta property="og:image" content="{{ $shareImage }}"><meta name="twitter:card" content="summary_large_image">@endif
+    <meta property="og:image" content="{{ $shareImage }}">
+    @if ($defaultShare)<meta property="og:image:width" content="{{ \App\Modules\Fronts\Support\FrontShareImage::WIDTH }}"><meta property="og:image:height" content="{{ \App\Modules\Fronts\Support\FrontShareImage::HEIGHT }}">@endif
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ $shareImage }}">
     <meta name="theme-color" content="#FAF9F7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
     @if ($theme === null)<script>document.documentElement.setAttribute('data-bs-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>@endif
