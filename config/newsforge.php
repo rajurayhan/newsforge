@@ -102,7 +102,7 @@ return [
     'security_contact' => env('SECURITY_CONTACT'),
 
     // Google Analytics 4 Measurement ID (G-…). Empty: the public site loads no gtag.js.
-    // The tag is rendered only after the reader agrees to tracking, and never on the tip page.
+    // When set, the tag is rendered on public pages, never on the tip page.
     'google_analytics_id' => env('GOOGLE_ANALYTICS_ID'),
 
     'seo' => [

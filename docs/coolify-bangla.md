@@ -48,4 +48,4 @@ The API makes drafts. A key with `articles:write` whose owner may publish can th
 - Readable addresses from Bangla headlines (`App\Support\Bangla`).
 - PostgreSQL search that finds a word's longer forms and both spellings of য়, ড় and ঢ়. It matches word beginnings; it is not a full stemmer.
 - Bangla digits and month names in dates, and Bangla digits for counts, prices, calendar days and the Most read ranks.
-- Optional Google Analytics 4: set `GOOGLE_ANALYTICS_ID` to the Measurement ID (`G-…`). Empty means the public site loads no `gtag.js`. When it is set, the tag loads only after the reader agrees to tracking in the cookie banner, and never on `/admin`, sign-in or the tip page.
+- Optional Google Analytics 4: set `GOOGLE_ANALYTICS_ID` to the Measurement ID (`G-…`). Empty means the public site loads no `gtag.js`. When it is set, the tag loads on every public page, and never on `/admin`, sign-in or the tip page.

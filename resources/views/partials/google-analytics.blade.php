@@ -1,4 +1,4 @@
-{{-- Google Analytics 4 (gtag.js): only with a Measurement ID, only after tracking consent, never on the tip page. --}}
+{{-- Google Analytics 4 (gtag.js): only with a Measurement ID, never on sign-in or the tip page. --}}
 @php($gaId = \App\Modules\Analytics\Support\GoogleAnalytics::idForPublicPage())
 @if (is_string($gaId))
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gaId }}"></script>

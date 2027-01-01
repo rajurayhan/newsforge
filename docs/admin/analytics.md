@@ -21,4 +21,4 @@ The *Most read* block on the front page and section fronts uses the same counts.
 
 The newsroom's own counts stay on this server. A site that also wants Google Analytics sets `GOOGLE_ANALYTICS_ID` in `.env` to the GA4 Measurement ID (`G-…`) and restarts PHP so the new value is read. Leave it empty and the public site loads no Google tag.
 
-When the ID is set, the cookie banner offers **Google Analytics**. The `gtag.js` snippet is added to public pages only after the reader agrees. It is never added on `/admin`, the sign-in screens or the confidential tip page.
+When the ID is set, the `gtag.js` snippet is added to every public page. It is never added on `/admin`, the sign-in screens or the confidential tip page.

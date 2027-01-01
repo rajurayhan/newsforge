@@ -2,20 +2,12 @@
 
 declare(strict_types=1);
 
-use App\Modules\Analytics\Support\GoogleAnalytics;
-use App\Modules\Platform\Consent\CookieConsent;
-
 /*
-| Google Analytics 4: the public site loads gtag.js only when a Measurement ID
-| is configured and the reader agreed to tracking. Admin, sign-in and the tip
-| page never load it. The Content-Security-Policy does not name script hosts,
-| so it does not block Google's tag.
+| Google Analytics 4: the public site loads gtag.js whenever a Measurement ID
+| is configured. Admin, sign-in and the tip page never load it. The
+| Content-Security-Policy does not name script hosts, so it does not block
+| Google's tag.
 */
-function withGoogleAnalyticsConsent(): void
-{
-    test()->withCookie(CookieConsent::COOKIE, 'v1:'.GoogleAnalytics::PURPOSE);
-}
-
 it('omits the GA4 snippet on public pages when no Measurement ID is configured', function (): void {
     config(['newsforge.google_analytics_id' => null]);
 
@@ -24,18 +16,8 @@ it('omits the GA4 snippet on public pages when no Measurement ID is configured',
         ->assertDontSee('gtag(', false);
 });
 
-it('omits the GA4 snippet until the reader agrees to tracking', function (): void {
-    config(['newsforge.google_analytics_id' => 'G-TEST123456']);
-
-    $this->get('/')->assertOk()
-        ->assertSee('Google Analytics')
-        ->assertDontSee('googletagmanager', false)
-        ->assertDontSee("gtag('config'", false);
-});
-
-it('renders the GA4 gtag.js snippet on public pages when configured and the reader agreed', function (): void {
+it('renders the GA4 gtag.js snippet on public pages when configured', function (): void {
     config(['newsforge.google_analytics_id' => '  G-TEST123456  ']);
-    withGoogleAnalyticsConsent();
 
     $this->get('/')->assertOk()
         ->assertSee('https://www.googletagmanager.com/gtag/js?id=G-TEST123456', false)
@@ -47,9 +29,16 @@ it('renders the GA4 gtag.js snippet on public pages when configured and the read
 
 it('does not render the GA4 snippet on admin or sign-in pages even when configured', function (): void {
     config(['newsforge.google_analytics_id' => 'G-TEST123456']);
-    withGoogleAnalyticsConsent();
 
     $this->get('/admin/login')->assertOk()
+        ->assertDontSee('googletagmanager', false)
+        ->assertDontSee('G-TEST123456', false);
+
+    $this->get('/cont/intrare')->assertOk()
+        ->assertDontSee('googletagmanager', false)
+        ->assertDontSee('G-TEST123456', false);
+
+    $this->get('/account/sign-in')->assertOk()
         ->assertDontSee('googletagmanager', false)
         ->assertDontSee('G-TEST123456', false);
 
@@ -60,7 +49,6 @@ it('does not render the GA4 snippet on admin or sign-in pages even when configur
 
 it('does not render the GA4 snippet on the tip page even when configured', function (): void {
     config(['newsforge.google_analytics_id' => 'G-TEST123456']);
-    withGoogleAnalyticsConsent();
 
     $this->get('/ponturi')->assertOk()
         ->assertDontSee('googletagmanager', false)
@@ -69,7 +57,6 @@ it('does not render the GA4 snippet on the tip page even when configured', funct
 
 it('ignores a Measurement ID that is not a GA4 id', function (): void {
     config(['newsforge.google_analytics_id' => 'G-TEST<script>alert(1)</script>']);
-    withGoogleAnalyticsConsent();
 
     $this->get('/')->assertOk()
         ->assertDontSee('googletagmanager', false)
@@ -78,7 +65,6 @@ it('ignores a Measurement ID that is not a GA4 id', function (): void {
 
 it('sends a Content-Security-Policy that does not block GA4', function (): void {
     config(['newsforge.google_analytics_id' => 'G-TEST123456']);
-    withGoogleAnalyticsConsent();
 
     $response = $this->get('/');
     $csp = (string) $response->headers->get('Content-Security-Policy');

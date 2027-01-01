@@ -11,13 +11,10 @@ use App\Modules\Analytics\Contracts\MostRead;
 use App\Modules\Analytics\Contracts\PageCounts;
 use App\Modules\Analytics\Dashboard\AnalyticsDashboard;
 use App\Modules\Analytics\Support\DatabaseCounts;
-use App\Modules\Analytics\Support\GoogleAnalytics;
 use App\Modules\ModuleServiceProvider;
 use App\Modules\Platform\Contracts\AdminMenu;
-use App\Modules\Platform\Contracts\Consent;
 use App\Modules\Platform\Contracts\Dashboard;
 use App\Modules\Platform\Contracts\ScheduledTaskRegistry;
-use App\Modules\Platform\Data\ConsentPurpose;
 use App\Modules\Platform\Data\DashboardPanel;
 use App\Modules\Platform\Data\DashboardTile;
 use App\Modules\Platform\Data\MenuGroup;
@@ -63,8 +60,5 @@ final class AnalyticsServiceProvider extends ModuleServiceProvider
             help: 'analytics.scheduler.most_read.help',
         ));
         $this->app->make(AdminMenu::class)->add(new MenuItem(label: 'analytics.menu', route: 'admin.analytics.index', icon: 'chart-line', active: 'admin.analytics.*', order: 10, permissions: [Permission::AnalyticsView->value], group: MenuGroup::Readership));
-
-        // Google Analytics sets its own cookies: the banner offers tracking only while a Measurement ID is set.
-        $this->app->make(Consent::class)->register(new ConsentPurpose(GoogleAnalytics::PURPOSE, 'consent.purposes.tracking.label', 'consent.purposes.tracking.help', GoogleAnalytics::inUse(...), 40));
     }
 }
