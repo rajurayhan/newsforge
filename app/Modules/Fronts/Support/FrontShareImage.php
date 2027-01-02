@@ -36,21 +36,42 @@ final class FrontShareImage
         return is_string($url) && $url !== '' ? $url : self::defaultUrl();
     }
 
+    public static function type(?string $url): ?string
+    {
+        if (! is_string($url) || $url === '') {
+            return null;
+        }
+
+        $path = strtolower((string) parse_url($url, PHP_URL_PATH));
+
+        return match (true) {
+            str_ends_with($path, '.png') => 'image/png',
+            str_ends_with($path, '.jpg'), str_ends_with($path, '.jpeg') => 'image/jpeg',
+            str_ends_with($path, '.webp') => 'image/webp',
+            str_ends_with($path, '.gif') => 'image/gif',
+            default => null,
+        };
+    }
+
     /**
      * @param  array{sections: list<Section>, media: array<int, MediaData>}  $front
      */
     public static function url(array $front): ?string
     {
+        return self::media($front)?->shareUrl();
+    }
+
+    /**
+     * @param  array{sections: list<Section>, media: array<int, MediaData>}  $front
+     */
+    public static function media(array $front): ?MediaData
+    {
         foreach ($front['sections'] as $section) {
             foreach ([...$section->stories, ...$section->rail] as $story) {
                 $media = $story->leadMediaId === null ? null : ($front['media'][$story->leadMediaId] ?? null);
 
-                if ($media instanceof MediaData) {
-                    $url = $media->shareUrl();
-
-                    if ($url !== null) {
-                        return $url;
-                    }
+                if ($media instanceof MediaData && $media->shareUrl() !== null) {
+                    return $media;
                 }
             }
         }

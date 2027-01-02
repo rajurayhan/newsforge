@@ -10,7 +10,7 @@
     $closes = $listing->deadline && $listing->expires_at ? $listing->deadline->endOfDay()->min($listing->expires_at) : ($listing->deadline ?? $listing->expires_at);
     $reader = app(\App\Modules\Audience\Contracts\ReaderAccounts::class)->current();
 @endphp
-<x-layouts.public :title="$listing->title" :description="\Illuminate\Support\Str::limit(preg_replace('/\s+/', ' ', $listing->body), 160)" :canonical="$canonical" :robots="$robots" :image="$first['large'] ?? $first['card'] ?? null" :json-ld="$jsonLd">
+<x-layouts.public :title="$listing->title" :description="\Illuminate\Support\Str::limit(preg_replace('/\s+/', ' ', $listing->body), 160)" :canonical="$canonical" :robots="$robots" :image="$first['share'] ?? $first['large'] ?? $first['card'] ?? null" :image-type="$first['share_type'] ?? null" :image-width="$first['share_width'] ?? null" :image-height="$first['share_height'] ?? null" :json-ld="$jsonLd">
     <div class="nf-container nf-entry">
         <nav class="nf-breadcrumbs" aria-label="{{ __('content.public.breadcrumb') }}">
             <ol>

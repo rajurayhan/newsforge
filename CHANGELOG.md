@@ -10,6 +10,7 @@ Notable changes to Newsforge, newest first. The format follows [Keep a Changelog
 
 ### Changed
 
+- Shared stories and section pages send a JPEG in `og:image` and `twitter:image`, so Facebook and the other networks can fetch the preview. The page itself still uses AVIF and WebP. After updating, run `php artisan media:share-conversions` once for photos already in the library.
 - The Bangla edition shows reader-facing pages in Bangla, including corrections, events, classifieds, jobs, tips, questions, photo submissions and cookie settings, with Bangla digits on counts, prices and form errors. The English edition keeps its own cookie and question pages.
 - The demo newsroom follows the main language you install with: in English, its front page, planning board and shared accounts are in English and the Romanian edition is under `/ro`. Its events, classifieds, jobs, tags, topics, image descriptions and biographies are in both languages.
 

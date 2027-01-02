@@ -128,7 +128,7 @@ final class MediaController
                 fclose($stream);
             }
         }, 200, [
-            'Content-Type' => $conversion === '' ? (string) $file->mime_type : 'image/webp',
+            'Content-Type' => $conversion === '' ? (string) $file->mime_type : $this->conversionMime($conversion),
             'Cache-Control' => 'private, max-age=600',
             'X-Content-Type-Options' => 'nosniff',
         ]);
@@ -164,5 +164,14 @@ final class MediaController
     {
         $user = $request->user();
         abort_unless($user !== null && ($user->can(Permission::MediaManage->value) || $item->uploaded_by === $user->getAuthIdentifier()), 403);
+    }
+
+    private function conversionMime(string $conversion): string
+    {
+        return match (true) {
+            $conversion === 'og' || str_ends_with($conversion, '-jpg') => 'image/jpeg',
+            str_ends_with($conversion, '-avif') => 'image/avif',
+            default => 'image/webp',
+        };
     }
 }

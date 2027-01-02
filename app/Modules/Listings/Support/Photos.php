@@ -13,7 +13,8 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 /**
  * A listing's photos: the original on the private disk (it keeps EXIF and
- * GPS), the sizes re-encoded as WebP on the public one.
+ * GPS), the sizes re-encoded as WebP on the public one, and a JPEG crop
+ * for social previews.
  */
 final readonly class Photos
 {
@@ -52,14 +53,24 @@ final readonly class Photos
         }
     }
 
-    /** @return list<array{id: int, thumb: string|null, card: string|null, large: string|null}> */
+    /** @return list<array{id: int, thumb: string|null, card: string|null, large: string|null, share: string|null, share_type: string|null, share_width: int|null, share_height: int|null}> */
     public static function of(Listing $listing): array
     {
-        return array_values($listing->getMedia(Listing::PHOTOS)->map(static fn (Media $media): array => [
-            'id' => $media->id,
-            'thumb' => $media->hasGeneratedConversion('thumb') ? $media->getUrl('thumb') : null,
-            'card' => $media->hasGeneratedConversion('card') ? $media->getUrl('card') : null,
-            'large' => $media->hasGeneratedConversion('large') ? $media->getUrl('large') : null,
-        ])->all());
+        return array_values($listing->getMedia(Listing::PHOTOS)->map(static function (Media $media): array {
+            $jpeg = $media->hasGeneratedConversion('og');
+            $large = $media->hasGeneratedConversion('large') ? $media->getUrl('large') : null;
+            $card = $media->hasGeneratedConversion('card') ? $media->getUrl('card') : null;
+
+            return [
+                'id' => $media->id,
+                'thumb' => $media->hasGeneratedConversion('thumb') ? $media->getUrl('thumb') : null,
+                'card' => $card,
+                'large' => $large,
+                'share' => $jpeg ? $media->getUrl('og') : ($large ?? $card),
+                'share_type' => $jpeg ? 'image/jpeg' : (($large ?? $card) !== null ? 'image/webp' : null),
+                'share_width' => $jpeg ? 1200 : null,
+                'share_height' => $jpeg ? 630 : null,
+            ];
+        })->all());
     }
 }

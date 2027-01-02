@@ -1,5 +1,5 @@
 {{-- A front (home, category, tag or topic page): its sections, then the paginated list. --}}
-<x-layouts.public :title="$title" :description="$description" :canonical="$canonical" :alternates="$alternates" :image="$image ?? null" :json-ld="$jsonLd ?? []">
+<x-layouts.public :title="$title" :description="$description" :canonical="$canonical" :alternates="$alternates" :image="$image ?? null" :image-type="$imageType ?? null" :image-width="$imageWidth ?? null" :image-height="$imageHeight ?? null" :json-ld="$jsonLd ?? []">
     <div class="nf-container nf-front">
         @if ($heading)
             <header class="nf-front__header">
