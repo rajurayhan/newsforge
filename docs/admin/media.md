@@ -25,6 +25,8 @@ The file you upload is never published. It stays in private storage because it c
 
 Each crop is made in a few widths (for example 640, 1024 and 1600 px for 16:9) as AVIF and WebP, never wider than the original. Pages pick the right size for the reader's screen, so a phone downloads a small file.
 
+When a story is shared, Facebook and the other networks get a separate JPEG at 1200×630 (or as wide as the original, if it is narrower). That file is only for `og:image` and `twitter:image`; the page itself still uses AVIF and WebP.
+
 ## Content Credentials (C2PA)
 
 Some cameras (Leica, Sony, Nikon and others), editing tools (Photoshop, Lightroom) and agencies sign their images with **Content Credentials**: a C2PA manifest inside the file that records where the image came from and what was done to it.

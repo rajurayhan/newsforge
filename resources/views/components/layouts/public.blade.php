@@ -5,6 +5,9 @@
     'robots' => null,
     'alternates' => [],
     'image' => null,
+    'imageType' => null,
+    'imageWidth' => null,
+    'imageHeight' => null,
     'type' => 'website',
     'jsonLd' => [],
     'chrome' => true,
@@ -27,6 +30,9 @@
     // Pages without their own picture (the front page, a section, a standing page) still need a share card.
     $shareImage = \App\Modules\Fronts\Support\FrontShareImage::fallback(is_string($image) ? $image : null);
     $defaultShare = \App\Modules\Fronts\Support\FrontShareImage::isDefault($shareImage);
+    $shareType = $defaultShare ? 'image/png' : (is_string($imageType) && $imageType !== '' ? $imageType : \App\Modules\Fronts\Support\FrontShareImage::type($shareImage));
+    $shareWidth = $defaultShare ? \App\Modules\Fronts\Support\FrontShareImage::WIDTH : (is_numeric($imageWidth) ? (int) $imageWidth : null);
+    $shareHeight = $defaultShare ? \App\Modules\Fronts\Support\FrontShareImage::HEIGHT : (is_numeric($imageHeight) ? (int) $imageHeight : null);
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $locale }}" data-bs-theme="{{ $theme ?? 'light' }}" data-consent="{{ implode(' ', $c['consent'] ?? []) }}">
@@ -52,7 +58,8 @@
     @if ($newsroom)<meta property="og:site_name" content="{{ $newsroom->name }}">@endif
     <meta property="og:locale" content="{{ ['ro' => 'ro_RO', 'bn' => 'bn_BD'][$locale] ?? 'en_GB' }}">
     <meta property="og:image" content="{{ $shareImage }}">
-    @if ($defaultShare)<meta property="og:image:width" content="{{ \App\Modules\Fronts\Support\FrontShareImage::WIDTH }}"><meta property="og:image:height" content="{{ \App\Modules\Fronts\Support\FrontShareImage::HEIGHT }}">@endif
+    @if ($shareType)<meta property="og:image:type" content="{{ $shareType }}">@endif
+    @if ($shareWidth && $shareHeight)<meta property="og:image:width" content="{{ $shareWidth }}"><meta property="og:image:height" content="{{ $shareHeight }}">@endif
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{{ $shareImage }}">
     <meta name="theme-color" content="#FAF9F7" media="(prefers-color-scheme: light)">

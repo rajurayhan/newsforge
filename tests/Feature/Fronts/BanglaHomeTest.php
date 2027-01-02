@@ -143,7 +143,7 @@ it('shares the Bangla homepage with the site card, title and portal description'
     $card = asset('images/og-default.png');
     $description = 'গোপালগঞ্জ জেলার সর্বশেষ সংবাদ, জাতীয় খবর, কৃষি ও অর্থনীতি, শিক্ষা ও সমাজ, খেলাধুলা এবং মতামত পড়তে ভিজিট করুন গোপালগঞ্জ২৪.কম।';
 
-    expect($share)->toBeString()->not->toBeEmpty();
+    expect($share)->toBeString()->not->toBeEmpty()->toContain('-og.jpg')->not->toContain('webp');
 
     $this->get('/')
         ->assertOk()
@@ -153,6 +153,7 @@ it('shares the Bangla homepage with the site card, title and portal description'
         ->assertSee('<meta property="og:description" content="'.$description.'">', false)
         ->assertSee('<meta property="og:image" content="'.$card.'">', false)
         ->assertDontSee('<meta property="og:image" content="'.$share.'">', false)
+        ->assertSee('<meta property="og:image:type" content="image/png">', false)
         ->assertSee('<meta property="og:image:width" content="1200">', false)
         ->assertSee('<meta property="og:image:height" content="630">', false)
         ->assertSee('<meta name="twitter:card" content="summary_large_image">', false);
@@ -160,7 +161,9 @@ it('shares the Bangla homepage with the site card, title and portal description'
     $this->get('/'.$article->slug)
         ->assertOk()
         ->assertSee('<meta property="og:image" content="'.$share.'">', false)
-        ->assertDontSee('<meta property="og:image" content="'.$card.'">', false);
+        ->assertDontSee('<meta property="og:image" content="'.$card.'">', false)
+        ->assertSee('<meta property="og:image:type" content="image/jpeg">', false)
+        ->assertSee('<meta name="twitter:image" content="'.$share.'">', false);
 });
 
 it('keeps Most read ranks in Western digits on the English homepage', function (): void {

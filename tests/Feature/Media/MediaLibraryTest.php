@@ -51,12 +51,53 @@ it('uploads an image with the caption, credit and rights it carries, keeps the o
         ->and($data?->sources['wide'][0]->type)->toBe('image/avif')
         ->and($data?->sources['wide'][1]->srcset)->toContain('640w')->toContain('1600w')
         ->and($data?->sources['square'][1]->srcset)->toContain('400w')
+        ->and($data?->shareUrl())->toContain('-og.jpg')
+        ->and($data?->shareType())->toBe('image/jpeg')
+        ->and($data?->shareWidth())->toBe(1200)
+        ->and($data?->shareHeight())->toBe(630)
         ->and($item->file()?->disk)->toBe('private')
         ->and($item->file()?->conversions_disk)->toBe('media')
         ->and(Storage::disk('media')->allFiles())->not->toContain($item->file()?->getPathRelativeToRoot());
 
     $card = Storage::disk('media')->path($item->file()?->getPathRelativeToRoot('card-800-webp') ?? '');
-    expect(getimagesize($card) ?: [])->toMatchArray([0 => 800, 1 => 533]);
+    $share = Storage::disk('media')->path($item->file()?->getPathRelativeToRoot('og') ?? '');
+    expect(getimagesize($card) ?: [])->toMatchArray([0 => 800, 1 => 533])
+        ->and(getimagesize($share) ?: [])->toMatchArray([0 => 1200, 1 => 630, 'mime' => 'image/jpeg']);
+});
+
+it('falls back to the WebP share crop when the JPEG conversion is not yet generated', function (): void {
+    $item = resolve(UploadMedia::class)->handle(photoWithIptc(1800, 1200));
+    $file = $item->file();
+    $generated = $file?->generated_conversions ?? [];
+    unset($generated['og']);
+    $file?->forceFill(['generated_conversions' => $generated])->save();
+
+    $data = resolve(MediaLibrary::class)->find($item->id);
+
+    expect($data?->shareUrl())->toContain('webp')
+        ->and($data?->shareType())->toBe('image/webp')
+        ->and($data?->has('wide'))->toBeTrue()
+        ->and($data?->sources['wide'][0]->type)->toBe('image/avif');
+});
+
+it('rebuilds a missing JPEG share crop without touching the WebP and AVIF sizes', function (): void {
+    $item = resolve(UploadMedia::class)->handle(photoWithIptc(1800, 1200));
+    $file = $item->file();
+    $generated = $file?->generated_conversions ?? [];
+    unset($generated['og']);
+    $file?->forceFill(['generated_conversions' => $generated])->save();
+
+    $this->artisan('media:share-conversions')->assertSuccessful();
+
+    $item->refresh()->load('media');
+    $file = $item->file();
+    $data = resolve(MediaLibrary::class)->find($item->id);
+
+    expect($file?->hasGeneratedConversion('og'))->toBeTrue()
+        ->and($file?->hasGeneratedConversion('wide-1024-webp'))->toBeTrue()
+        ->and($file?->hasGeneratedConversion('wide-1024-avif'))->toBeTrue()
+        ->and($data?->shareType())->toBe('image/jpeg')
+        ->and($data?->shareUrl())->toContain('-og.jpg');
 });
 
 it('keeps an embargoed image off the public disk until it is published', function (): void {

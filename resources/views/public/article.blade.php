@@ -7,7 +7,7 @@
     $updates = $article->updates;
 @endphp
 <x-layouts.public :title="$article->seo_title ?? $article->headline" :description="$description" :canonical="$canonical" :alternates="$translations"
-    type="article" :image="$lead?->fallbacks['wide'] ?? null" :json-ld="$jsonLd ?? []">
+    type="article" :image="$lead?->shareUrl()" :image-type="$lead?->shareType()" :image-width="$lead?->shareWidth()" :image-height="$lead?->shareHeight()" :json-ld="$jsonLd ?? []">
     <article @class(['nf-container', 'nf-article', 'nf-genre-'.$genre->value])>
         <div class="nf-article__column">
             @include('public.partials.breadcrumbs', ['trail' => $trail])

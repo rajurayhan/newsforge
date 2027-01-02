@@ -82,6 +82,10 @@ final class MediaItem extends Model implements HasMedia
                 }
             }
         }
+
+        $shareWidth = Ratios::shareWidth($this->width);
+        $this->addMediaConversion(Ratios::SHARE)->performOnCollections(self::COLLECTION)->format('jpg')->quality(82)
+            ->focalCropAndResize($shareWidth, Ratios::shareHeight($shareWidth), $this->focalPixel('x'), $this->focalPixel('y'));
     }
 
     /** @return BelongsTo<User, $this> */

@@ -24,5 +24,5 @@ Route::middleware(['web', 'auth', RequireTwoFactor::class, 'can:'.Permission::Me
         Route::put('{item}', 'update')->name('update');
         Route::delete('{item}', 'destroy')->name('destroy');
         Route::post('{item}/alt-text', AltTextController::class)->middleware('throttle:20,1')->name('alt');
-        Route::get('{item}/preview/{size?}', 'preview')->where('size', 'thumb|original|[a-z]+-[0-9]+-(webp|avif)')->name('preview');
+        Route::get('{item}/preview/{size?}', 'preview')->where('size', 'thumb|original|og|[a-z]+-[0-9]+-(webp|avif)')->name('preview');
     });

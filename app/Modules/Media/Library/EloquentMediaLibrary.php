@@ -76,6 +76,10 @@ final readonly class EloquentMediaLibrary implements MediaLibrary
         $file = $item->file();
         $sources = [];
         $fallbacks = [];
+        $shareImageUrl = null;
+        $shareImageWidth = null;
+        $shareImageHeight = null;
+        $shareImageType = null;
 
         if ($file instanceof Media && ! $item->is_private) {
             foreach (Ratios::names() as $ratio) {
@@ -103,6 +107,27 @@ final readonly class EloquentMediaLibrary implements MediaLibrary
                     $fallbacks[$ratio] = $file->getUrl(Ratios::conversion($ratio, $middle, 'webp'));
                 }
             }
+
+            if ($file->hasGeneratedConversion(Ratios::SHARE)) {
+                $shareImageUrl = $file->getUrl(Ratios::SHARE);
+                $shareImageWidth = Ratios::shareWidth($item->width);
+                $shareImageHeight = Ratios::shareHeight($shareImageWidth);
+                $shareImageType = 'image/jpeg';
+            } else {
+                foreach (['wide', 'card', ...Ratios::names()] as $ratio) {
+                    if (! isset($fallbacks[$ratio])) {
+                        continue;
+                    }
+
+                    $widths = Ratios::widths($ratio, $item->width);
+                    $middle = $widths[intdiv(count($widths), 2)] ?? ($widths[0] ?? null);
+                    $shareImageUrl = $fallbacks[$ratio];
+                    $shareImageWidth = $middle;
+                    $shareImageHeight = $middle === null ? null : Ratios::height($ratio, $middle);
+                    $shareImageType = 'image/webp';
+                    break;
+                }
+            }
         }
 
         return new MediaData(
@@ -118,6 +143,10 @@ final readonly class EloquentMediaLibrary implements MediaLibrary
             sources: $sources,
             fallbacks: $fallbacks,
             thumbUrl: $file instanceof Media && ! $item->is_private && $file->hasGeneratedConversion('thumb') ? $file->getUrl('thumb') : null,
+            shareImageUrl: $shareImageUrl,
+            shareImageWidth: $shareImageWidth,
+            shareImageHeight: $shareImageHeight,
+            shareImageType: $shareImageType,
         );
     }
 }

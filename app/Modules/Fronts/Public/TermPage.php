@@ -67,6 +67,7 @@ final readonly class TermPage implements SlugHandler
         $list = $this->articles->query($query);
         $canonical = (string) $term->url;
         $trail = $match->type === Terms::CATEGORY ? $this->terms->categoryTrail($term->id, $locale) : [];
+        $share = FrontShareImage::media($front);
 
         return response()->view('public.front', [
             'title' => ($term->seoTitle ?? $term->name).($page > 1 ? ' · '.__('content.public.page_of', ['page' => $page, 'pages' => $pages]) : ''),
@@ -74,7 +75,10 @@ final readonly class TermPage implements SlugHandler
             'description' => $term->seoDescription ?? $term->description ?? (string) __('fronts.term_description.'.$match->type, ['name' => $term->name, 'site' => $this->newsroom->identity()->name]),
             'canonical' => $page === 1 ? $canonical : $canonical.'?page='.$page,
             'alternates' => $page === 1 ? $this->slugs->urls($match->type, $term->id) : [],
-            'image' => FrontShareImage::fallback(FrontShareImage::url($front)),
+            'image' => FrontShareImage::fallback($share?->shareUrl()),
+            'imageType' => $share?->shareType(),
+            'imageWidth' => $share?->shareWidth(),
+            'imageHeight' => $share?->shareHeight(),
             'heading' => $term->name,
             'follow' => ['type' => $match->type, 'id' => $term->id, 'name' => $term->name],
             'intro' => $page === 1 ? $term->description : null,

@@ -125,6 +125,7 @@ final class Listing extends Model implements HasMedia
         $this->addMediaConversion('thumb')->performOnCollections(self::PHOTOS)->nonQueued()->format('webp')->quality(70)->fit(Fit::Crop, 240, 240);
         $this->addMediaConversion('card')->performOnCollections(self::PHOTOS)->format('webp')->quality(72)->fit(Fit::Crop, 640, 480);
         $this->addMediaConversion('large')->performOnCollections(self::PHOTOS)->format('webp')->quality(75)->fit(Fit::Max, 1280, 1280);
+        $this->addMediaConversion('og')->performOnCollections(self::PHOTOS)->format('jpg')->quality(82)->fit(Fit::Crop, 1200, 630);
     }
 
     /** @return BelongsTo<ListingCategory, $this> */

@@ -24,6 +24,14 @@ One container runs nginx, PHP-FPM, Horizon, Reverb and the scheduler; PostgreSQL
 
 Later deploys run the migrations by themselves. Back up the `db` and `storage` volumes; `storage` holds the images and the marker that says the site is installed.
 
+After the first deploy that adds JPEG share cards, generate the missing crops once (Horizon in the same container runs the jobs):
+
+```bash
+php artisan media:share-conversions
+```
+
+Safe to run again: images that already have the JPEG are skipped. Until a crop exists, a shared story still uses its WebP size, so nothing breaks.
+
 ## Drafts from n8n
 
 Make a key in **Settings → API and webhooks** with *write* for articles and images, then:
@@ -42,7 +50,7 @@ The API makes drafts. A key with `articles:write` whose owner may publish can th
 
 - `NEWSFORGE_LOCALES` chooses the languages a site can publish in.
 - Reader-facing text in `lang/bn`, including the front-page labels (`আরও খবর`, `সর্বাধিক পঠিত`, `:name-এর সব খবর`), the homepage share title and portal description, the reader account pages (`/account/sign-in`), and the footer pages (`/corrections`, `/events`, `/classifieds`, `/jobs`, `/tips`, `/questions`, `/send-photos`, `/cookies`) with the cookie banner. Anything missing there, and the admin, is shown in English.
-- The homepage share card is `public/images/og-default.png` (1200×630). Stories still share their own lead photo.
+- The homepage share card is `public/images/og-default.png` (1200×630 PNG). Stories share a JPEG of their lead photo (`og:image` / `twitter:image`); the page itself still uses AVIF and WebP. After deploy, run `php artisan media:share-conversions` once so existing photos get that JPEG.
 - The site favicon and touch icons are the crimson `#B42318` rounded-square white `২৪` set in `public/` (`favicon.ico`, `favicon.svg`, `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`). **Settings → Newsroom** has logos for the header, not a favicon upload.
 - Noto Sans and Noto Serif Bengali, self-hosted.
 - Readable addresses from Bangla headlines (`App\Support\Bangla`).
